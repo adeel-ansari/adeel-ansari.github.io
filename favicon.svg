@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#2c1f14"/>
+  <!-- knowledge graph -->
+  <g stroke="#8a9a6b" stroke-width="10" opacity="0.7" fill="none">
+    <path d="M80 100 L256 62 L432 108 L462 270 L414 428 L250 456 L92 414 L50 250 Z"/>
+    <path d="M80 100 L256 160 L432 108 M256 62 L256 160 M92 414 L256 398 L414 428 M250 456 L256 398 M256 160 L256 398"/>
+  </g>
+  <g>
+    <circle cx="80" cy="100" r="30" fill="#8a9a5b"/><circle cx="256" cy="62" r="22" fill="#a3b18a"/><circle cx="432" cy="108" r="34" fill="#6b8f5e"/>
+    <circle cx="462" cy="270" r="20" fill="#c07a3d"/><circle cx="414" cy="428" r="30" fill="#8a9a5b"/><circle cx="250" cy="456" r="22" fill="#a3b18a"/>
+    <circle cx="92" cy="414" r="34" fill="#6b8f5e"/><circle cx="50" cy="250" r="20" fill="#c07a3d"/><circle cx="256" cy="160" r="18" fill="#a3b18a"/><circle cx="256" cy="398" r="18" fill="#a3b18a"/>
+  </g>
+  <!-- initials, with a background-coloured halo to lift them off the graph -->
+  <g fill="none" transform="translate(256 260) scale(0.84) translate(-256 -256)" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke="#2c1f14" stroke-width="80" d="M84 362 L164 150 L244 362 M118 292 H210 M268 362 L348 150 L428 362 M302 292 H394"/>
+    <path stroke="#f7f3ee" stroke-width="48" d="M84 362 L164 150 L244 362 M118 292 H210 M268 362 L348 150 L428 362 M302 292 H394"/>
+  </g>
+</svg>
