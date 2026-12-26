@@ -5,9 +5,7 @@
 }
 
 .site-nav-inner {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 clamp(1rem, 3vw, 3rem) !important;
 }
 
 .site-nav-brand {

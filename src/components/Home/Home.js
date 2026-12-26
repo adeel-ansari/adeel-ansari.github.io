@@ -3,32 +3,51 @@ import Button from 'react-bootstrap/Button';
 import { Link } from 'react-router-dom';
 import './Home.css';
 
+const QUESTIONS = [
+    ['Strategic alignment', 'Which work traces back to a strategic choice, and which doesn’t?'],
+    ['Organizational alignment', 'Do teams, capabilities and management systems support the same priorities?'],
+    ['Gaps', 'Which ambitions have no capability, owner or investment behind them?'],
+    ['Drift', 'Where has day-to-day activity moved away from what we said we would do?'],
+];
+
 const Home = () => (
     <div className="home">
         <div className="home-hero">
-            <p className="home-eyebrow">Knowledge Graphs &amp; Formal Ontologies</p>
-            <h1 className="home-title">How do strategic frameworks connect?</h1>
+            <p className="home-eyebrow">Knowledge Graphs &middot; Semantics &middot; AI</p>
+            <h1 className="home-title">Can an organization see where it’s drifting from its strategy?</h1>
             <p className="home-lead">
-                Strategy, business models, and organizational architecture are often treated
-                as separate disciplines. This site explores how they interrelate — modelled
-                as formal ontologies so the connections can be reasoned about, not just described.
+                Strategy usually lives in slide decks. The work that’s meant to deliver it lives
+                in roadmaps, backlogs, org charts and budgets. This site explores what happens
+                when we capture both in a connected knowledge graph, so that people and AI can
+                ask how well they line up.
             </p>
             <Button as={Link} to="/ontologies" className="home-cta">
-                Browse Ontologies
+                Explore the ontologies
             </Button>
         </div>
 
         <div className="home-about">
-            <h2>About this project</h2>
+            <h2>The idea</h2>
             <p>
-                Each ontology here captures the vocabulary and relationships of a well-known
-                framework — Roger Martin's strategic choice cascade, business model components,
-                and others. The goal is to build up a shared conceptual model where a capability
-                defined in one framework is recognisably the same concept referenced in another.
+                This isn’t a guide to writing strategy. It’s an experiment in making strategy{' '}
+                <em>computable</em>: describing goals, choices, capabilities, teams and work as
+                concepts with explicit relationships between them.
             </p>
+            <p>Once those connections are written down with shared meaning, we can start to ask:</p>
+            <ul className="home-questions">
+                {QUESTIONS.map(([term, question]) => (
+                    <li key={term}>
+                        <strong>{term}</strong>
+                        {question}
+                    </li>
+                ))}
+            </ul>
+
+            <h2>Where it stands</h2>
             <p>
-                The ontologies are available to browse interactively and to download as{' '}
-                <a href="https://www.w3.org/TR/turtle/" target="_blank" rel="noreferrer">Turtle / OWL</a> files.
+                This is early, exploratory work. It starts with two models, the Strategic Choice
+                Cascade and Agile project management. The next step is to connect them, so a line
+                can be followed from a winning aspiration down to a user story.
             </p>
         </div>
     </div>
