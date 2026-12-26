@@ -1,5 +1,5 @@
 import { graph } from './tidewell';
-import { analyse, findings, inferredLinks, linkStatus, buildPrompt } from './analytics';
+import { analyse, findings, inferredLinks, linkStatus, buildPrompt, STRATEGY_PROMPT_INTRO } from './analytics';
 
 const score = (id) => analyse(graph).scorecard.find((s) => s.department.id === id);
 
@@ -41,7 +41,7 @@ test('marks conflicting and undelivered links', () => {
 test('findings highlight real nodes, and the prompt carries the data', () => {
     const ids = new Set(graph.nodes.map((n) => n.id));
     findings(graph).forEach((f) => f.highlight.forEach((id) => expect(ids).toContain(id)));
-    const prompt = buildPrompt(graph, 'Where are we drifting?');
+    const prompt = buildPrompt(graph, STRATEGY_PROMPT_INTRO, 'Where are we drifting?');
     expect(prompt).toContain('Where are we drifting?');
     expect(prompt).toContain('d-growth');
 });

@@ -117,12 +117,16 @@ export function findings(graph) {
     ];
 }
 
-export const buildPrompt = ({ nodes, links }, question) =>
+export const STRATEGY_PROMPT_INTRO = [
+    'You are analysing the strategy knowledge graph of a fictitious company.',
+    'It has three nested levels: company strategy, department strategies, and epics (the work).',
+    'Epic "points" are story points per quarter, Q1 to Q4 2026.',
+];
+
+export const buildPrompt = ({ nodes, links }, intro, question) =>
     [
-        'You are analysing the strategy knowledge graph of a fictitious company.',
-        'It has three nested levels: company strategy, department strategies, and epics (the work).',
+        ...intro,
         'Answer using only this data, and name the nodes you relied on.',
-        'Epic "points" are story points per quarter, Q1 to Q4 2026.',
         '',
         `Question: ${question}`,
         '',

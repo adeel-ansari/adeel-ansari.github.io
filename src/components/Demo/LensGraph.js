@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { TYPES } from './types';
 
 const W = 172;
@@ -29,7 +29,8 @@ const wrap = (text) =>
         return lines;
     }, []);
 
-const edgePath = (a, b) => {
+// `dip` bows a link downwards, so one that skips a column passes under its boxes.
+const edgePath = (a, b, dip = 0) => {
     const leftward = b.x < a.x;
     const sameColumn = a.x === b.x;
     const x1 = a.x + (leftward || sameColumn ? 0 : W);
@@ -37,10 +38,20 @@ const edgePath = (a, b) => {
     const y1 = a.y + H / 2;
     const y2 = b.y + H / 2;
     const bend = sameColumn ? -MIN_GAP / 2 : (x2 - x1) / 2;
-    return `M${x1},${y1} C${x1 + bend},${y1} ${sameColumn ? x2 + bend : x2 - bend},${y2} ${x2},${y2}`;
+    return `M${x1},${y1} C${x1 + bend},${y1 + dip} ${sameColumn ? x2 + bend : x2 - bend},${y2 + dip} ${x2},${y2}`;
 };
 
-const LensGraph = ({ columns, links, status, active, onSelect, available }) => {
+const LensGraph = ({ columns, links, status, active, onSelect }) => {
+    const frame = useRef(null);
+    const [available, setAvailable] = useState(0);
+
+    useEffect(() => {
+        if (typeof ResizeObserver === 'undefined') return undefined;
+        const observer = new ResizeObserver(([entry]) => setAvailable(entry.contentRect.width));
+        observer.observe(frame.current);
+        return () => observer.disconnect();
+    }, []);
+
     const spare = available - PAD - 4 - columns.length * W;
     const gap = Math.max(MIN_GAP, spare / (columns.length - 1));
     const width = PAD + 4 + columns.length * W + (columns.length - 1) * gap;
@@ -50,7 +61,7 @@ const LensGraph = ({ columns, links, status, active, onSelect, available }) => {
     const lit = new Set(active ? active.highlight : []);
 
     return (
-        <div className="demo-graph">
+        <div className="demo-graph" ref={frame}>
             <svg
                 viewBox={`${-PAD} 0 ${width} ${height}`}
                 style={{ minWidth: Math.min(width, 860) }}
@@ -65,7 +76,7 @@ const LensGraph = ({ columns, links, status, active, onSelect, available }) => {
                     return (
                         <path
                             key={`${l.source}-${l.label}-${l.target}`}
-                            d={edgePath(positions[l.source], positions[l.target])}
+                            d={edgePath(positions[l.source], positions[l.target], status(l) === 'inferred' ? 55 : 0)}
                             className={`demo-edge demo-edge--${status(l)}${on ? ' is-on' : ''}${active && !on ? ' is-off' : ''}`}
                         >
                             <title>{l.label}</title>

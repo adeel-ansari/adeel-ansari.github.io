@@ -1,9 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { company, graph, departments, choiceId, QUARTERS } from '../../demo/tidewell';
-import { analyse, findings, inferredLinks, linkStatus, buildPrompt } from '../../demo/analytics';
+import React, { useRef, useState } from 'react';
+import { graph, departments, choiceId, QUARTERS } from '../../demo/tidewell';
+import { analyse, findings, inferredLinks, linkStatus, STRATEGY_PROMPT_INTRO } from '../../demo/analytics';
 import OntologyGraph from '../OntologyDetail/OntologyGraph';
 import LensGraph from './LensGraph';
 import * as wholeGraph from './wholeGraph';
+import { AskAI, DemoHeader, Findings, Legend } from './parts';
 import { TYPES } from './types';
 import './Demo.css';
 
@@ -83,19 +84,8 @@ const Demo = () => {
     const [lens, setLens] = useState('nested');
     const [departmentId, setDepartmentId] = useState('d-growth');
     const [active, setActive] = useState(null); // { id, highlight }
-    const [question, setQuestion] = useState('Which departments are out of line with the company strategy, and what should change?');
-    const [copied, setCopied] = useState('');
 
     const frame = useRef(null);
-    const [available, setAvailable] = useState(0);
-
-    useEffect(() => {
-        if (typeof ResizeObserver === 'undefined') return undefined;
-        // 18px is the graph's own padding and border
-        const observer = new ResizeObserver(([entry]) => setAvailable(entry.contentRect.width - 18));
-        observer.observe(frame.current);
-        return () => observer.disconnect();
-    }, []);
 
     const showGraph = () => frame.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
 
@@ -124,46 +114,17 @@ const Demo = () => {
         return setActive({ id, highlight: [id, ...near] });
     };
 
-    const copyPrompt = () =>
-        Promise.resolve()
-            .then(() => navigator.clipboard.writeText(buildPrompt(graph, question)))
-            .then(() => setCopied('Copied. Paste it into your AI assistant.'))
-            .catch(() => setCopied('Your browser blocked copying.'));
-
     const department = departments.find((d) => d.id === departmentId);
     const columns = lens === 'whole' ? [] : columnsFor(lens, departmentId);
     const shownNodes = columns.flatMap((c) => c.nodes);
     const shownIds = new Set(shownNodes.map((n) => n.id));
-    const shownTypes = new Set(shownNodes.map((n) => n.type));
     const shownLinks = linksFor(lens).filter((l) => shownIds.has(l.source) && shownIds.has(l.target));
-    const shownStatuses = new Set(shownLinks.map(status));
 
     return (
         <div className="demo">
-            <p className="demo-eyebrow">Demo &middot; fictitious company</p>
-            <h1>{company.name}</h1>
-            <p className="demo-intro">{company.summary}</p>
+            <DemoHeader />
 
-            <h2>What the graph shows</h2>
-            <p className="demo-note">
-                These findings are calculated from the graph by simple rules, not by an AI model.
-                Select one to highlight it in the graph.
-            </p>
-            <div className="demo-findings">
-                {cards.map((card) => (
-                    <button
-                        key={card.id}
-                        type="button"
-                        className="demo-card"
-                        aria-pressed={active?.id === card.id}
-                        onClick={() => selectCard(card)}
-                    >
-                        <span className="demo-card-title">{card.title}</span>
-                        <strong>{card.headline}</strong>
-                        <span>{card.detail}</span>
-                    </button>
-                ))}
-            </div>
+            <Findings cards={cards} active={active} onSelect={selectCard} />
             <p className="demo-note">
                 Work that builds a company capability: {QUARTERS.map((q, i) => `${q} ${alignment[i]}%`).join(' → ')}
             </p>
@@ -226,13 +187,14 @@ const Demo = () => {
             <p className="demo-question">{LENSES.find(([id]) => id === lens)[2]}</p>
 
             {lens !== 'whole' && (
-                <ul className="demo-legend">
-                    {Object.entries(TYPES).filter(([type]) => shownTypes.has(type)).map(([type, [label, color]]) => (
-                        <li key={type}><i style={{ background: color }} />{label}</li>
-                    ))}
-                    {shownStatuses.has('weak') && <li><b className="demo-key demo-key--weak" />Promised but no work, or work outside the strategy</li>}
-                    {shownStatuses.has('conflict') && <li><b className="demo-key demo-key--conflict" />Conflict, inferred from the data</li>}
-                </ul>
+                <Legend
+                    nodes={shownNodes}
+                    keys={{
+                        weak: 'Promised but no work, or work outside the strategy',
+                        conflict: 'Conflict, inferred from the data',
+                    }}
+                    statuses={shownLinks.map(status)}
+                />
             )}
 
             <div ref={frame}>
@@ -245,7 +207,6 @@ const Demo = () => {
                         status={status}
                         active={active}
                         onSelect={selectNode}
-                        available={available}
                     />
                 )}
             </div>
@@ -276,15 +237,11 @@ const Demo = () => {
                 </div>
             )}
 
-            <h2>Ask an AI about this graph</h2>
-            <p className="demo-note">
-                This site has no server, so it doesn’t call an AI itself. Write a question, copy it
-                together with the graph data, and paste it into the AI assistant you use.
-            </p>
-            <label className="demo-label" htmlFor="demo-question">Your question</label>
-            <textarea id="demo-question" rows="2" value={question} onChange={(e) => { setQuestion(e.target.value); setCopied(''); }} />
-            <button type="button" className="demo-copy" onClick={copyPrompt}>Copy question and graph</button>
-            <span className="demo-note" role="status">{copied}</span>
+            <AskAI
+                graph={graph}
+                intro={STRATEGY_PROMPT_INTRO}
+                suggestion="Which departments are out of line with the company strategy, and what should change?"
+            />
         </div>
     );
 };

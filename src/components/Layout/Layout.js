@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import './Layout.css';
 
 // Reading pages stay narrow; these use the whole screen.
-const WIDE_PAGES = ['/demo'];
+const WIDE_PAGES = ['/demo', '/demo/business-model'];
 
 export const Layout = (props) => {
     const { pathname } = useLocation();

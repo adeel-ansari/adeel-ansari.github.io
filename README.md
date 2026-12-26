@@ -18,10 +18,13 @@ The source is `src/ontology/businessmodel.json`, published as `public/ontologies
 
 ## Building and deploying
 
-This project uses `react-scripts` 4, which needs Node 16 (newer Node versions fail with
-`ERR_PACKAGE_PATH_NOT_EXPORTED`). Install with `npm ci --ignore-scripts` (the
-`azure-functions-core-tools` post-install download is not needed for the site), then run
-`npm run deploy` under Node 16 to build and publish to the `gh-pages` branch.
+You need a recent version of Node (built and tested with Node 22).
+
+- `npm ci` installs the dependencies.
+- `npm start` runs the site locally at http://localhost:3000.
+- `npm test` runs the tests.
+- `npm run deploy` regenerates the ontology files, builds the site and publishes it to the `gh-pages` branch,
+  which GitHub Pages serves.
 
 ## License
 
@@ -29,7 +32,8 @@ This project uses `react-scripts` 4, which needs Node 16 (newer Node versions fa
 - **Ontologies and written content** (`src/ontology/*.json`, the `.ttl` files, `src/demo/tidewell.js` and the
   text on the site): [CC BY 4.0](LICENSE-CONTENT). Please credit Adeel Ansari and link to this site.
   The business model ontology is the exception.
-- **Business model ontology** (`src/ontology/businessmodel.json`, the `.ttl` files made from it, and its canvas view):
+- **Business model ontology** (`src/ontology/businessmodel.json`, the `.ttl` files made from it, its canvas view, and
+  `src/demo/businessModel.js`):
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), because it is adapted from the Business Model
   Canvas by [Strategyzer.com](https://www.strategyzer.com), which is shared under CC BY-SA 3.0.
 
