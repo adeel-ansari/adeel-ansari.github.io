@@ -71,14 +71,3 @@
     color: var(--border);
     margin: 0.1rem 0;
 }
-
-.example-list {
-    margin-bottom: 0;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    padding-left: 1.25rem;
-}
-
-.example-list li {
-    margin-bottom: 0.2rem;
-}

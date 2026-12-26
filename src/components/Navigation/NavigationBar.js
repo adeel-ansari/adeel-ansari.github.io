@@ -4,8 +4,8 @@ import { Link, useLocation } from 'react-router-dom';
 import './NavigationBar.css';
 
 const NavigationBar = () => {
-    const { hash } = useLocation();
-    const active = (path) => hash === `#${path}` || (path === '/' && hash === '');
+    const { pathname } = useLocation();
+    const active = (path) => (path === '/' ? pathname === '/' : pathname.startsWith(path));
 
     return (
         <Navbar expand="lg" className="site-nav">
@@ -21,6 +21,9 @@ const NavigationBar = () => {
                         </Nav.Link>
                         <Nav.Link as={Link} to="/ontologies" className={active('/ontologies') ? 'active' : ''}>
                             Ontologies
+                        </Nav.Link>
+                        <Nav.Link as={Link} to="/demo" className={active('/demo') ? 'active' : ''}>
+                            Demo
                         </Nav.Link>
                     </Nav>
                 </Navbar.Collapse>

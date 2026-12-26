@@ -6,7 +6,6 @@ import OntologyGridView from './OntologyGridView';
 import OntologyGraph    from './OntologyGraph';
 import HierarchyView    from './HierarchyView';
 import CascadeView      from '../Tabview/CascadeView';
-import ExampleView      from '../Tabview/ExampleView';
 import './OntologyDetailPage.css';
 
 const OntologyDetailPage = () => {
@@ -19,7 +18,6 @@ const OntologyDetailPage = () => {
     const data         = ont.default;
     const hasCascade   = Array.isArray(data.cascade);
     const hasHierarchy = Array.isArray(data.hierarchy) && !hasCascade;
-    const hasExample   = !!data.example;
 
     // Framework tab label differs by type
     const frameworkLabel = hasCascade ? 'Choice Cascade' : 'Hierarchy';
@@ -63,14 +61,6 @@ const OntologyDetailPage = () => {
                         <OntologyGridView ontologyModule={ont} />
                     </div>
                 </Tab>
-
-                {hasExample && (
-                    <Tab eventKey="example" title="Example">
-                        <div className="onto-tab-body">
-                            <ExampleView ontologyModule={ont} />
-                        </div>
-                    </Tab>
-                )}
             </Tabs>
 
             <p className="onto-detail-citation">{data.citation}</p>

@@ -34,11 +34,10 @@ const Home = () => (
                 concepts with explicit relationships between them.
             </p>
             <p>Once those connections are written down with shared meaning, we can start to ask:</p>
-            <ul className="home-questions">
+            <ul>
                 {QUESTIONS.map(([term, question]) => (
                     <li key={term}>
-                        <strong>{term}</strong>
-                        {question}
+                        <strong>{term}:</strong> {question}
                     </li>
                 ))}
             </ul>

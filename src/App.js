@@ -6,6 +6,7 @@ import 'bootstrap/dist/css/bootstrap.css';
 import OntologyHome      from './components/Ontology/OntologyHome';
 import OntologyDetailPage from './components/OntologyDetail/OntologyDetailPage';
 import Home from './components/Home/Home';
+import Demo from './components/Demo/Demo';
 // HashRouter keeps routes working on GitHub Pages, which has no server-side
 // fallback for client routes (a refresh or direct link to /ontologies 404s).
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
@@ -23,6 +24,7 @@ function App() {
           <Route path='/'                      element={<Home />} />
           <Route path='/ontologies'            element={<OntologyHome />} />
           <Route path='/ontologies/:slug'      element={<OntologyDetailPage />} />
+          <Route path='/demo'                  element={<Demo />} />
           {/* Legacy redirect so any saved links still work */}
           <Route path='/ontologyDetail'        element={<Navigate to="/ontologies/strategy" replace />} />
         </Routes>

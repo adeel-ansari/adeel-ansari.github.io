@@ -277,16 +277,5 @@
 
     { "id": "Consumer.consumerSegment", "kind": "object", "domain": "Consumer", "range": "ConsumerSegment", "description": "The consumer segment this consumer belongs to." },
     { "id": "Customer.customerSegment", "kind": "object", "domain": "Customer", "range": "CustomerSegment", "description": "The customer segment this customer belongs to." }
-  ],
-  "example": {
-    "title": "Olay (Procter & Gamble)",
-    "source": "Summarised from the Olay case in Playing to Win. In the late 1990s Olay was a small, ageing brand; P&G's choices below turned it into a leading skin-care brand.",
-    "choices": [
-      { "step": 1, "items": ["Turn Olay into a leading, credible skin-care brand that wins with women who want to fight the signs of ageing, against prestige department-store brands as well as mass brands."] },
-      { "step": 2, "items": ["Consumer segment: women aged roughly 35 to 50 concerned about visible signs of ageing.", "Product type: anti-ageing skin care, led by Olay Total Effects.", "Channel: mass retail (drug, grocery and mass merchants), positioned as 'masstige' between mass and prestige prices.", "Where not to play: competing only on low price in basic moisturisers."] },
-      { "step": 3, "items": ["Differentiation: a scientifically credible product that fights the seven signs of ageing, priced well above mass brands but well below prestige.", "Partner with retailers to create a premium skin-care experience in the mass channel."] },
-      { "step": 4, "items": ["Deep consumer understanding", "Product innovation in skin science", "Brand building", "Go-to-market partnerships with retailers", "Global scale"] },
-      { "step": 5, "items": ["Strategy dialogues between the brand, the beauty business and corporate.", "Consumer research and innovation programmes that keep the product pipeline full.", "Measures of consumer trial, repeat purchase, share of the anti-ageing segment and retailer performance."] }
-    ]
-  }
+  ]
 }

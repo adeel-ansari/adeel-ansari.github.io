@@ -3,7 +3,6 @@ import { Tabs, Tab } from 'react-bootstrap';
 import StrategyGraph from '../StrategyGraphView/StrategyGraph';
 import StrategyGridView from './StrategyGridView';
 import CascadeView from './CascadeView';
-import ExampleView from './ExampleView';
 import strategy from '../../ontology';
 import './Tabview.css';
 
@@ -39,11 +38,6 @@ const Tabview = () => (
             <Tab eventKey="graphview" title="Graph View">
                 <div className="onto-tab-body">
                     <StrategyGraph />
-                </div>
-            </Tab>
-            <Tab eventKey="example" title="Example">
-                <div className="onto-tab-body">
-                    <ExampleView />
                 </div>
             </Tab>
         </Tabs>
