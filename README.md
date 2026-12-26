@@ -18,6 +18,18 @@ This project uses `react-scripts` 4, which needs Node 16 (newer Node versions fa
 `azure-functions-core-tools` post-install download is not needed for the site), then run
 `npm run deploy` under Node 16 to build and publish to the `gh-pages` branch.
 
+## License
+
+- **Code:** [MIT](LICENSE).
+- **Ontologies and written content** (`src/ontology/*.json`, the `.ttl` files, `src/demo/tidewell.js` and the
+  text on the site): [CC BY 4.0](LICENSE-CONTENT). Please credit Adeel Ansari and link to this site.
+
+These licenses cover only original contributions. The books and frameworks referred to here belong to their
+authors and publishers, and any material from them stays under its own terms. *The Scrum Guide*, by Ken Schwaber
+and Jeff Sutherland, is offered under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+This is independent work, not affiliated with or endorsed by those authors or publishers.
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

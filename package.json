@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "homepage": "http://adeel-ansari.github.io/",
   "private": true,
+  "license": "SEE LICENSE IN README.md",
   "dependencies": {
     "@testing-library/jest-dom": "^6.4.6",
     "@testing-library/react": "^14.3.1",

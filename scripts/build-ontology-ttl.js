@@ -27,6 +27,10 @@ const ONTOLOGIES = [
 const literal = (text) =>
     `"${String(text).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n')}"@en`;
 
+const RIGHTS =
+    'Copyright 2026 Adeel Ansari. The license covers only original contributions, not the cited works. ' +
+    'Independent work, not affiliated with or endorsed by the authors or publishers of those works.';
+
 function buildTtl(data) {
     const classById = Object.fromEntries(data.classes.map((c) => [c.id, c]));
     const ref = (id) => {
@@ -55,11 +59,15 @@ function buildTtl(data) {
         `    dcterms:title ${literal(data.title)} ;`,
         `    dcterms:description ${literal(data.description)} ;`,
         `    dcterms:bibliographicCitation ${literal(data.citation)} ;`,
+        '    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;',
+        `    dcterms:rights ${literal(RIGHTS)} ;`,
         `    owl:versionInfo "${data.version}" .`,
         '',
         'dcterms:title rdf:type owl:AnnotationProperty .',
         'dcterms:description rdf:type owl:AnnotationProperty .',
         'dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .',
+        'dcterms:license rdf:type owl:AnnotationProperty .',
+        'dcterms:rights rdf:type owl:AnnotationProperty .',
         '',
         '#################################################################',
         '#    Classes',
@@ -85,7 +93,7 @@ function buildTtl(data) {
             stmts.push(`rdfs:comment ${literal(`Hierarchy step ${step.step}: ${step.question}`)}`);
         }
         stmts.push(`dcterms:description ${literal(cls.description)}`);
-        if (!cls.iri) stmts.push(`dcterms:bibliographicCitation ${literal(data.citation)}`);
+        if (!cls.iri) stmts.push(`dcterms:bibliographicCitation ${literal(cls.citation ?? data.citation)}`);
         push(`${ref(cls.id)} ${stmts.join(' ;\n    ')} .`, '');
     });
 

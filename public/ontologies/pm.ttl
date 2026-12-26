@@ -13,11 +13,15 @@
     dcterms:title "Agile Project Management Ontology"@en ;
     dcterms:description "An ontology of core agile project management concepts: how work is organised from high-level themes and epics down to individual stories and tasks, and how delivery cadence is managed through sprints and backlogs."@en ;
     dcterms:bibliographicCitation "Cohn, M. User Stories Applied: For Agile Software Development. Addison-Wesley, 2004. / Schwaber, K. and Sutherland, J. The Scrum Guide. scrum.org, 2020."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:rights "Copyright 2026 Adeel Ansari. The license covers only original contributions, not the cited works. Independent work, not affiliated with or endorsed by the authors or publishers of those works."@en ;
     owl:versionInfo "1.0.0" .
 
 dcterms:title rdf:type owl:AnnotationProperty .
 dcterms:description rdf:type owl:AnnotationProperty .
 dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .
+dcterms:license rdf:type owl:AnnotationProperty .
+dcterms:rights rdf:type owl:AnnotationProperty .
 
 #################################################################
 #    Classes

@@ -2,7 +2,7 @@
   "iri": "https://adeel-ansari.github.io/ontologies/strategy",
   "prefix": "strat",
   "title": "Strategy Ontology (Playing to Win)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "An ontology of Roger Martin's strategic choice cascade from 'Playing to Win'. A strategy is modelled as five linked choices (winning aspiration, where to play, how to win, must-have capabilities and enabling management systems) so that an organization's activities, measures and resources can be traced back to the choices they support.",
   "citation": "Lafley, A. G., and Roger L. Martin. Playing to Win: How Strategy Really Works. Harvard Business Review Press, 2013.",
   "cascade": [
@@ -42,12 +42,25 @@
       "summary": "The systems, structures and measures that build and sustain the capabilities and keep the choices alive: strategy dialogues, resource allocation, talent development and measures of success."
     }
   ],
+  "levels": [
+    { "level": "Company", "summary": "Sets the overall aspiration and makes the five choices for the whole organization. A larger organization has a corporate cascade with a cascade for each business unit beneath it." },
+    { "level": "Department", "summary": "Makes its own five choices, starting from the capabilities and management systems the company strategy needs from it. Its customers are often inside the organization." },
+    { "level": "Day-to-day work", "summary": "Projects and activities put a department's choices into practice, and show which choices are not working." }
+  ],
   "classes": [
     {
       "id": "Strategy",
       "label": "Strategy",
       "group": "Strategy",
-      "description": "In 'Playing to Win', strategy is defined as an integrated set of choices that uniquely positions the firm in its industry so as to create sustainable advantage and superior value relative to the competition. A strategy is made of the five cascade choices, and strategies nest: the choices at one level of the organization set the context for the level below."
+      "description": "A connected set of decisions about what an organization will and won't do in order to win. It is made of the five cascade choices, which have to fit together, and strategies nest: the choices at one level of the organization set the context for the level below."
+    },
+    {
+      "id": "FunctionalStrategy",
+      "label": "Functional Strategy",
+      "group": "Strategy",
+      "subClassOf": "Strategy",
+      "citation": "Martin, Roger L. Functional Strategy. 2025. https://rogerlmartin.substack.com/p/functional-strategy-a12fec9e8440",
+      "description": "The strategy of a department or function such as technology, people or marketing. It makes its own five cascade choices, nested under the strategy it serves. Its first job is to supply the must-have capabilities, and run the enabling management systems, that the level above depends on."
     },
     {
       "id": "WinningAspiration",
@@ -188,6 +201,14 @@
       "description": "An organization, as defined by the W3C Organization Ontology, that makes and follows strategic choices."
     },
     {
+      "id": "OrganizationalUnit",
+      "iri": "http://www.w3.org/ns/org#OrganizationalUnit",
+      "label": "Organizational Unit",
+      "group": "Actors",
+      "subClassOf": "Organization",
+      "description": "A department, function or business unit that is part of a larger organization, as defined by the W3C Organization Ontology. Each unit can have its own strategy."
+    },
+    {
       "id": "Competitor",
       "label": "Competitor",
       "group": "Actors",
@@ -225,6 +246,8 @@
     { "id": "Organization.strategy", "kind": "object", "domain": "Organization", "range": "Strategy", "description": "The strategy the organization has chosen." },
     { "id": "Organization.activitySystem", "kind": "object", "domain": "Organization", "range": "ActivitySystem", "description": "The activity system the organization has built to deliver its strategy." },
 
+    { "id": "OrganizationalUnit.unitOf", "kind": "object", "domain": "OrganizationalUnit", "range": "Organization", "description": "The organization this unit is part of." },
+
     { "id": "Strategy.title", "kind": "datatype", "domain": "Strategy", "range": "xsd:string", "description": "Human-readable title for the strategy." },
     { "id": "Strategy.status", "kind": "datatype", "domain": "Strategy", "range": "xsd:string", "description": "Whether the strategy is a draft, in active use, or no longer in use." },
     { "id": "Strategy.startDate", "kind": "datatype", "domain": "Strategy", "range": "xsd:dateTime", "description": "When the organization started following this strategy." },
@@ -236,6 +259,14 @@
     { "id": "Strategy.managementSystem", "kind": "object", "domain": "Strategy", "range": "ManagementSystem", "description": "Cascade choice 5: the management systems selected to support the strategy." },
     { "id": "Strategy.parentStrategy", "kind": "object", "domain": "Strategy", "range": "Strategy", "description": "The strategy one level up in the organization (for example corporate above business unit, business unit above brand). The parent's where-to-play and how-to-win choices set the context and aspiration for this strategy, which is how choices cascade through the organization." },
 
+    { "id": "Strategy.informs", "kind": "object", "domain": "Strategy", "range": "Strategy", "description": "The strategy one level up that this strategy feeds back to. Choices flow down, but what a lower level learns can show that a higher choice needs to change." },
+    { "id": "Strategy.level", "kind": "datatype", "domain": "Strategy", "range": "xsd:string", "description": "The level of the organization the strategy belongs to, for example corporate, business unit or function." },
+
+    { "id": "FunctionalStrategy.suppliesCapability", "kind": "object", "domain": "FunctionalStrategy", "range": "CoreCapability", "description": "A must-have capability of the parent strategy that this function supplies. A functional strategy that supplies none is not aligned upward." },
+    { "id": "FunctionalStrategy.runsManagementSystem", "kind": "object", "domain": "FunctionalStrategy", "range": "ManagementSystem", "description": "An enabling management system of the parent strategy that this function runs." },
+    { "id": "FunctionalStrategy.internalCustomer", "kind": "object", "domain": "FunctionalStrategy", "range": "InternalCustomer", "description": "The parts of the organization this function exists to serve." },
+
+    { "id": "WinningAspiration.supportsChoice", "kind": "object", "domain": "WinningAspiration", "range": "HowToWin", "description": "The how-to-win choice, one level up, that this aspiration helps to deliver." },
     { "id": "WinningAspiration.aspirationStatement", "kind": "datatype", "domain": "WinningAspiration", "range": "xsd:string", "description": "A statement of what the organization is trying to achieve: what winning looks like." },
     { "id": "WinningAspiration.consumerContext", "kind": "object", "domain": "WinningAspiration", "range": "ConsumerSegment", "description": "Who the organization is focused on winning with: its most important consumers." },
     { "id": "WinningAspiration.customerContext", "kind": "object", "domain": "WinningAspiration", "range": "CustomerSegment", "description": "Who the organization is focused on winning with among customers, such as the retail or channel partners that buy from it." },
