@@ -37,12 +37,25 @@ const CascadeView = ({ ontologyModule }) => {
                     </div>
                 );
             })}
-            <p className="text-muted mt-3" style={{ maxWidth: 680, fontSize: '0.875rem' }}>
+            <p className="text-muted mt-3 cascade-note">
                 The choices are linked: each one sets the context for the next, and the arrows also run back
-                up, because a choice lower in the cascade can show that a higher one needs to change. Strategies
-                also nest, with one level's where-to-play and how-to-win choices shaping the aspiration of the
-                level below (<code>Strategy.parentStrategy</code>).
+                up, because a choice lower in the cascade can show that a higher one needs to change.
             </p>
+            {data.levels && (
+                <>
+                    <h4 className="mt-4">Cascades nest</h4>
+                    <p className="text-muted cascade-note">
+                        Each level of the organization makes its own five choices. The level above sets the
+                        context (<code>Strategy.parentStrategy</code>), and the level below feeds back what it
+                        learns (<code>Strategy.informs</code>).
+                    </p>
+                    <ol className="cascade-levels">
+                        {data.levels.map((l) => (
+                            <li key={l.level}><strong>{l.level}</strong>{l.summary}</li>
+                        ))}
+                    </ol>
+                </>
+            )}
         </div>
     );
 };

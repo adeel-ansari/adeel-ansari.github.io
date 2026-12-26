@@ -139,6 +139,11 @@ function OntologyGraph({ ontologyModule }) {
             });
         });
 
+        // A module can give every node a fixed home (LAYOUT.places) instead of
+        // letting the forces arrange its groups.
+        const { places } = LAYOUT;
+        if (places) nodes.forEach((n) => { [n.x, n.y] = places[n.id]; });
+
         // ── SVG setup ─────────────────────────────────────────────────────
         const svg = d3.select(svgEl);
         svg.selectAll('*').remove();
@@ -217,6 +222,14 @@ function OntologyGraph({ ontologyModule }) {
             .alphaDecay(0.025)
             .on('tick', tick)
             .on('end',  () => setTimeout(fitView, 50));
+
+        if (places) {
+            sim.force('charge', null).force('collide', null)
+                .force('link', d3.forceLink(links).id((d) => d.id).strength(0))
+                .force('x', d3.forceX((d) => places[d.id][0]).strength(1))
+                .force('y', d3.forceY((d) => places[d.id][1]).strength(1))
+                .alphaDecay(0.2);
+        }
 
         simRef.current = sim;
 
@@ -359,10 +372,12 @@ function OntologyGraph({ ontologyModule }) {
                     <span className="vowl-legend-line vowl-legend-line--solid" />
                     <span className="vowl-legend-name">property</span>
                 </div>
-                <div className="vowl-legend-row vowl-legend-edge">
-                    <span className="vowl-legend-line vowl-legend-line--dashed" />
-                    <span className="vowl-legend-name">subclass</span>
-                </div>
+                {LAYOUT.hasSubclasses !== false && (
+                    <div className="vowl-legend-row vowl-legend-edge">
+                        <span className="vowl-legend-line vowl-legend-line--dashed" />
+                        <span className="vowl-legend-name">subclass</span>
+                    </div>
+                )}
             </div>
 
             {selectedId && (

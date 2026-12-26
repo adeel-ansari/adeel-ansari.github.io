@@ -71,3 +71,29 @@
     color: var(--border);
     margin: 0.1rem 0;
 }
+
+.cascade-note {
+    font-size: 0.875rem;
+}
+
+/* each level is indented under the one it nests in */
+.cascade-levels {
+    list-style: none;
+    padding: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.cascade-levels li {
+    border-left: 3px solid var(--accent);
+    padding: 0.4rem 0 0.4rem 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.cascade-levels li:nth-child(2) { margin-left: 1.5rem; }
+.cascade-levels li:nth-child(3) { margin-left: 3rem; }
+
+.cascade-levels strong {
+    display: block;
+    color: var(--text);
+}
