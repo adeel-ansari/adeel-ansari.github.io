@@ -1,0 +1,32 @@
+.canvas {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-areas:
+        "partners partners activities activities value value relationships relationships segments segments"
+        "partners partners resources  resources  value value channels      channels      segments segments"
+        "costs    costs    costs      costs      costs revenue revenue     revenue       revenue  revenue";
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.canvas-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid;
+    border-radius: var(--radius);
+    padding: 0.8rem;
+    min-width: 0;
+    font-size: 0.8rem;
+}
+
+.canvas-block h3 { font-size: 1rem; }
+.canvas-question { color: var(--text-muted); }
+.canvas-block ul { list-style: none; padding: 0; margin: 0; }
+.canvas-block li { margin-bottom: 0.35rem; }
+.canvas-block code { overflow-wrap: anywhere; padding: 0.1em 0.25em; }
+.canvas-credit { margin-top: 0.75rem; font-size: 0.875rem; color: var(--text-muted); }
+
+/* one block under another on small screens */
+@media (max-width: 800px) {
+    .canvas { display: flex; flex-direction: column; }
+}

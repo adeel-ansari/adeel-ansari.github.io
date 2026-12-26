@@ -1,0 +1,514 @@
+{
+  "iri": "https://adeel-ansari.github.io/ontologies/business-model",
+  "prefix": "bm",
+  "title": "Business Model Ontology (Business Model Canvas)",
+  "version": "1.0.0",
+  "description": "An ontology of the nine building blocks of Alexander Osterwalder and Yves Pigneur's Business Model Canvas, and the relationships between them. It connects to the Strategy Ontology, so a business model can be checked against the strategy it is meant to deliver.",
+  "citation": "Osterwalder, A., and Pigneur, Y. Business Model Generation. Wiley, 2010. / Osterwalder, A. The Business Model Ontology: A Proposition in a Design Science Approach. PhD thesis, University of Lausanne, 2004. / Osterwalder, A., Parent, C., and Pigneur, Y. Setting up an ontology of business models. 2004. https://ceur-ws.org/Vol-125/paper27.pdf",
+  "license": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "Adapted from the Business Model Canvas by Strategyzer (Strategyzer.com), which is shared under CC BY-SA 3.0."
+  },
+  "canvas": [
+    {
+      "classId": "KeyPartnership",
+      "title": "Key Partnerships",
+      "area": "partners",
+      "question": "Who do we rely on outside the organization?"
+    },
+    {
+      "classId": "KeyActivity",
+      "title": "Key Activities",
+      "area": "activities",
+      "question": "What must we do well?"
+    },
+    {
+      "classId": "KeyResource",
+      "title": "Key Resources",
+      "area": "resources",
+      "question": "What must we have?"
+    },
+    {
+      "classId": "ValueProposition",
+      "title": "Value Propositions",
+      "area": "value",
+      "question": "Why would customers choose us?"
+    },
+    {
+      "classId": "CustomerRelationship",
+      "title": "Customer Relationships",
+      "area": "relationships",
+      "question": "How do we treat each segment over time?"
+    },
+    {
+      "classId": "Channel",
+      "title": "Channels",
+      "area": "channels",
+      "question": "How do we get to customers, and they to us?"
+    },
+    {
+      "classId": "CustomerSegment",
+      "title": "Customer Segments",
+      "area": "segments",
+      "question": "Who are we here to serve?"
+    },
+    {
+      "classId": "CostStructure",
+      "title": "Cost Structure",
+      "area": "costs",
+      "question": "What does it cost to run, and what drives that?"
+    },
+    {
+      "classId": "RevenueStream",
+      "title": "Revenue Streams",
+      "area": "revenue",
+      "question": "What do customers pay for, and how?"
+    }
+  ],
+  "classes": [
+    {
+      "id": "BusinessModel",
+      "label": "Business Model",
+      "group": "Business Model",
+      "description": "How an organization makes something customers want, gets it to them and earns enough from it to keep going. It brings the nine building blocks together, and each block only makes sense in relation to the others."
+    },
+    {
+      "id": "ValueProposition",
+      "label": "Value Proposition",
+      "group": "Offer",
+      "closeMatch": [
+        "https://adeel-ansari.github.io/ontologies/strategy#ValueProposition"
+      ],
+      "description": "The benefit that makes a group of customers choose this organization over another: a problem solved, a need met or a job made easier."
+    },
+    {
+      "id": "Offering",
+      "label": "Offering",
+      "group": "Offer",
+      "closeMatch": [
+        "https://adeel-ansari.github.io/ontologies/strategy#ProductType"
+      ],
+      "description": "A specific product or service through which a value proposition is made real."
+    },
+    {
+      "id": "CustomerSegment",
+      "label": "Customer Segment",
+      "group": "Customers",
+      "closeMatch": [
+        "https://adeel-ansari.github.io/ontologies/strategy#CustomerSegment"
+      ],
+      "description": "A group of people or organizations with enough in common to be served in the same way. A model can have several, and some may not pay."
+    },
+    {
+      "id": "Channel",
+      "label": "Channel",
+      "group": "Customers",
+      "closeMatch": [
+        "https://adeel-ansari.github.io/ontologies/strategy#DistributionChannel"
+      ],
+      "description": "A route by which customers find out about, buy, receive or get help with what is offered. Channels can belong to the organization or to a partner."
+    },
+    {
+      "id": "CustomerRelationship",
+      "label": "Customer Relationship",
+      "group": "Customers",
+      "description": "The way the organization deals with a segment over time, from personal help to full self-service, and what it hopes to gain from it."
+    },
+    {
+      "id": "KeyActivity",
+      "label": "Key Activity",
+      "group": "Infrastructure",
+      "closeMatch": [
+        "https://adeel-ansari.github.io/ontologies/strategy#Activity"
+      ],
+      "description": "Something the organization has to do well for the model to work, such as making a product, solving problems or running a platform."
+    },
+    {
+      "id": "KeyResource",
+      "label": "Key Resource",
+      "group": "Infrastructure",
+      "description": "Something the organization has to own, hire or have access to for the model to work."
+    },
+    {
+      "id": "PhysicalResource",
+      "label": "Physical Resource",
+      "group": "Infrastructure",
+      "subClassOf": "KeyResource",
+      "description": "A tangible asset such as a building, vehicle, machine or device."
+    },
+    {
+      "id": "IntellectualResource",
+      "label": "Intellectual Resource",
+      "group": "Infrastructure",
+      "subClassOf": "KeyResource",
+      "description": "Knowledge-based property such as a brand, patent, data set or software."
+    },
+    {
+      "id": "HumanResource",
+      "label": "Human Resource",
+      "group": "Infrastructure",
+      "subClassOf": "KeyResource",
+      "description": "People whose skills or judgement the model depends on."
+    },
+    {
+      "id": "FinancialResource",
+      "label": "Financial Resource",
+      "group": "Infrastructure",
+      "subClassOf": "KeyResource",
+      "description": "Money or financial backing the model depends on, such as cash, credit or guarantees."
+    },
+    {
+      "id": "KeyPartnership",
+      "label": "Key Partnership",
+      "group": "Infrastructure",
+      "description": "An agreement with another organization to supply something, share a risk or do something the organization chooses not to do alone."
+    },
+    {
+      "id": "Partner",
+      "label": "Partner",
+      "group": "Infrastructure",
+      "subClassOf": "Organization",
+      "description": "The other organization in a partnership, such as a supplier, ally or joint venture."
+    },
+    {
+      "id": "RevenueStream",
+      "label": "Revenue Stream",
+      "group": "Finances",
+      "description": "Money coming in from a customer segment in return for a value proposition, whether paid once or repeatedly."
+    },
+    {
+      "id": "CostStructure",
+      "label": "Cost Structure",
+      "group": "Finances",
+      "description": "The overall picture of what the business model costs to run, and how far keeping costs low shapes it."
+    },
+    {
+      "id": "Cost",
+      "label": "Cost",
+      "group": "Finances",
+      "description": "A single significant cost, traceable to the activity, resource or partnership that causes it."
+    },
+    {
+      "id": "Strategy",
+      "label": "Strategy",
+      "group": "Strategy",
+      "iri": "https://adeel-ansari.github.io/ontologies/strategy#Strategy",
+      "description": "The strategy from the Strategy Ontology. It sets out where to play and how to win; a business model describes how that is turned into a working business."
+    },
+    {
+      "id": "Organization",
+      "label": "Organization",
+      "group": "Strategy",
+      "iri": "http://www.w3.org/ns/org#Organization",
+      "description": "An organization, as defined by the W3C Organization Ontology."
+    }
+  ],
+  "properties": [
+    {
+      "id": "Strategy.businessModel",
+      "kind": "object",
+      "domain": "Strategy",
+      "range": "BusinessModel",
+      "description": "The business model chosen to put this strategy into practice."
+    },
+    {
+      "id": "Organization.businessModel",
+      "kind": "object",
+      "domain": "Organization",
+      "range": "BusinessModel",
+      "description": "A business model the organization runs. It may have more than one."
+    },
+    {
+      "id": "BusinessModel.name",
+      "kind": "datatype",
+      "domain": "BusinessModel",
+      "range": "xsd:string",
+      "description": "A short name for the business model."
+    },
+    {
+      "id": "BusinessModel.status",
+      "kind": "datatype",
+      "domain": "BusinessModel",
+      "range": "xsd:string",
+      "description": "Whether the model is an idea, being tested, in use or retired."
+    },
+    {
+      "id": "BusinessModel.valueProposition",
+      "kind": "object",
+      "domain": "BusinessModel",
+      "range": "ValueProposition",
+      "description": "A value proposition this model offers."
+    },
+    {
+      "id": "BusinessModel.customerSegment",
+      "kind": "object",
+      "domain": "BusinessModel",
+      "range": "CustomerSegment",
+      "description": "A customer segment this model serves."
+    },
+    {
+      "id": "BusinessModel.channel",
+      "kind": "object",
+      "domain": "BusinessModel",
+      "range": "Channel",
+      "description": "A channel this model uses."
+    },
+    {
+      "id": "BusinessModel.customerRelationship",
+      "kind": "object",
+      "domain": "BusinessModel",
+      "range": "CustomerRelationship",
+      "description": "A kind of customer relationship this model maintains."
+    },
+    {
+      "id": "BusinessModel.revenueStream",
+      "kind": "object",
+      "domain": "BusinessModel",
+      "range": "RevenueStream",
+      "description": "A way this model earns money."
+    },
+    {
+      "id": "BusinessModel.keyResource",
+      "kind": "object",
+      "domain": "BusinessModel",
+      "range": "KeyResource",
+      "description": "A resource this model depends on."
+    },
+    {
+      "id": "BusinessModel.keyActivity",
+      "kind": "object",
+      "domain": "BusinessModel",
+      "range": "KeyActivity",
+      "description": "An activity this model depends on."
+    },
+    {
+      "id": "BusinessModel.keyPartnership",
+      "kind": "object",
+      "domain": "BusinessModel",
+      "range": "KeyPartnership",
+      "description": "A partnership this model depends on."
+    },
+    {
+      "id": "BusinessModel.costStructure",
+      "kind": "object",
+      "domain": "BusinessModel",
+      "range": "CostStructure",
+      "description": "What this model costs to run."
+    },
+    {
+      "id": "ValueProposition.statement",
+      "kind": "datatype",
+      "domain": "ValueProposition",
+      "range": "xsd:string",
+      "description": "The benefit in one sentence, from the customer’s point of view."
+    },
+    {
+      "id": "ValueProposition.targets",
+      "kind": "object",
+      "domain": "ValueProposition",
+      "range": "CustomerSegment",
+      "chain": [
+        "ValueProposition.deliveredThrough",
+        "Channel.reaches"
+      ],
+      "description": "The segment this value proposition is meant for. It can be stated directly, or inferred: if a value proposition is delivered through a channel, and that channel reaches a segment, then the value proposition targets that segment."
+    },
+    {
+      "id": "ValueProposition.deliveredThrough",
+      "kind": "object",
+      "domain": "ValueProposition",
+      "range": "Channel",
+      "description": "A channel that carries this value proposition to customers."
+    },
+    {
+      "id": "ValueProposition.includes",
+      "kind": "object",
+      "domain": "ValueProposition",
+      "range": "Offering",
+      "description": "A product or service that makes this value proposition real."
+    },
+    {
+      "id": "CustomerSegment.need",
+      "kind": "datatype",
+      "domain": "CustomerSegment",
+      "range": "xsd:string",
+      "description": "What the segment needs or is trying to get done."
+    },
+    {
+      "id": "CustomerSegment.marketType",
+      "kind": "datatype",
+      "domain": "CustomerSegment",
+      "range": "xsd:string",
+      "description": "The kind of market the segment forms, for example mass, niche or one side of a platform."
+    },
+    {
+      "id": "Channel.reaches",
+      "kind": "object",
+      "domain": "Channel",
+      "range": "CustomerSegment",
+      "description": "A segment this channel gets to."
+    },
+    {
+      "id": "Channel.operatedBy",
+      "kind": "object",
+      "domain": "Channel",
+      "range": "Partner",
+      "description": "The partner that runs this channel, if it is not the organization’s own."
+    },
+    {
+      "id": "Channel.phase",
+      "kind": "datatype",
+      "domain": "Channel",
+      "range": "xsd:string",
+      "description": "The part of the customer’s journey the channel covers, for example awareness, purchase, delivery or support."
+    },
+    {
+      "id": "CustomerRelationship.withSegment",
+      "kind": "object",
+      "domain": "CustomerRelationship",
+      "range": "CustomerSegment",
+      "description": "The segment this relationship is with."
+    },
+    {
+      "id": "CustomerRelationship.style",
+      "kind": "datatype",
+      "domain": "CustomerRelationship",
+      "range": "xsd:string",
+      "description": "How the relationship works, for example personal help, self-service, automated or community."
+    },
+    {
+      "id": "CustomerRelationship.aim",
+      "kind": "datatype",
+      "domain": "CustomerRelationship",
+      "range": "xsd:string",
+      "description": "What the relationship is for: winning customers, keeping them or selling more to them."
+    },
+    {
+      "id": "KeyActivity.creates",
+      "kind": "object",
+      "domain": "KeyActivity",
+      "range": "ValueProposition",
+      "description": "The value proposition this activity helps to create."
+    },
+    {
+      "id": "KeyActivity.uses",
+      "kind": "object",
+      "domain": "KeyActivity",
+      "range": "KeyResource",
+      "description": "A resource the activity needs."
+    },
+    {
+      "id": "KeyResource.supports",
+      "kind": "object",
+      "domain": "KeyResource",
+      "range": "ValueProposition",
+      "description": "The value proposition this resource makes possible."
+    },
+    {
+      "id": "KeyPartnership.partner",
+      "kind": "object",
+      "domain": "KeyPartnership",
+      "range": "Partner",
+      "description": "Who the partnership is with."
+    },
+    {
+      "id": "KeyPartnership.providesResource",
+      "kind": "object",
+      "domain": "KeyPartnership",
+      "range": "KeyResource",
+      "description": "A key resource obtained through the partnership."
+    },
+    {
+      "id": "KeyPartnership.performsActivity",
+      "kind": "object",
+      "domain": "KeyPartnership",
+      "range": "KeyActivity",
+      "description": "A key activity carried out through the partnership."
+    },
+    {
+      "id": "KeyPartnership.reason",
+      "kind": "datatype",
+      "domain": "KeyPartnership",
+      "range": "xsd:string",
+      "description": "Why the organization partners here, for example to save cost, reduce risk or gain access to something."
+    },
+    {
+      "id": "RevenueStream.paidBy",
+      "kind": "object",
+      "domain": "RevenueStream",
+      "range": "CustomerSegment",
+      "description": "The segment the money comes from."
+    },
+    {
+      "id": "RevenueStream.earnedFrom",
+      "kind": "object",
+      "domain": "RevenueStream",
+      "range": "ValueProposition",
+      "description": "The value proposition the segment is paying for."
+    },
+    {
+      "id": "RevenueStream.type",
+      "kind": "datatype",
+      "domain": "RevenueStream",
+      "range": "xsd:string",
+      "description": "The form of payment, for example sale, subscription, usage fee, licence or commission."
+    },
+    {
+      "id": "RevenueStream.pricing",
+      "kind": "datatype",
+      "domain": "RevenueStream",
+      "range": "xsd:string",
+      "description": "How the price is set, for example a list price, volume pricing, negotiation or auction."
+    },
+    {
+      "id": "RevenueStream.recurring",
+      "kind": "datatype",
+      "domain": "RevenueStream",
+      "range": "xsd:boolean",
+      "description": "Whether the money comes in repeatedly rather than once."
+    },
+    {
+      "id": "CostStructure.cost",
+      "kind": "object",
+      "domain": "CostStructure",
+      "range": "Cost",
+      "description": "A cost that is part of the structure."
+    },
+    {
+      "id": "CostStructure.emphasis",
+      "kind": "datatype",
+      "domain": "CostStructure",
+      "range": "xsd:string",
+      "description": "Whether the model leans towards low cost or towards high value."
+    },
+    {
+      "id": "Cost.fromActivity",
+      "kind": "object",
+      "domain": "Cost",
+      "range": "KeyActivity",
+      "description": "The activity that causes this cost."
+    },
+    {
+      "id": "Cost.fromResource",
+      "kind": "object",
+      "domain": "Cost",
+      "range": "KeyResource",
+      "description": "The resource that causes this cost."
+    },
+    {
+      "id": "Cost.fromPartnership",
+      "kind": "object",
+      "domain": "Cost",
+      "range": "KeyPartnership",
+      "description": "The partnership that causes this cost."
+    },
+    {
+      "id": "Cost.behaviour",
+      "kind": "datatype",
+      "domain": "Cost",
+      "range": "xsd:string",
+      "description": "Whether the cost is fixed or varies with volume."
+    }
+  ]
+}

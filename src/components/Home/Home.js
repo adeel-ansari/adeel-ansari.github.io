@@ -44,9 +44,10 @@ const Home = () => (
 
             <h2>Where it stands</h2>
             <p>
-                This is early, exploratory work. It starts with two models, the Strategic Choice
-                Cascade and Agile project management. The next step is to connect them, so a line
-                can be followed from a winning aspiration down to a user story.
+                This is early, exploratory work. It starts with three models: the Strategic
+                Choice Cascade, the Business Model Canvas and Agile project management. The next step
+                is to connect them, so a line can be followed from a winning aspiration down to a
+                user story.
             </p>
         </div>
     </div>

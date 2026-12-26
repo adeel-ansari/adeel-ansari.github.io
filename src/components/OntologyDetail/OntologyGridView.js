@@ -29,6 +29,11 @@ const OntologyGridView = ({ ontologyModule }) => {
                                     )}
                                 </h5>
                                 <p>{cls.description}</p>
+                                {cls.closeMatch && (
+                                    <p className="text-muted small">
+                                        Close match: {cls.closeMatch.map((iri) => <a key={iri} href="#/ontologies/strategy">{iri.split('/').pop()}</a>)}
+                                    </p>
+                                )}
                                 {props.length > 0 && (
                                     <Table striped bordered hover responsive size="sm">
                                         <thead>

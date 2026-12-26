@@ -1,5 +1,6 @@
 import * as strategyModule from './index';
 import * as pmModule from './pm';
+import * as businessModelModule from './businessmodel';
 
 // Central registry of all ontologies.
 // Add a new entry here whenever a new ontology JSON + module is created.
@@ -14,6 +15,16 @@ export const REGISTRY = [
             'five linked strategic choices — winning aspiration, where to play, how to win, ' +
             'must-have capabilities and enabling management systems.',
         module: strategyModule,
+    },
+    {
+        slug: 'business-model',
+        tag: 'Business Model',
+        title: 'Business Model Canvas',
+        description:
+            'Based on the canvas by Alexander Osterwalder and Yves Pigneur. Models its nine ' +
+            'building blocks, from customer segments to cost structure, how they depend on one ' +
+            'another, and how a business model puts a strategy into practice.',
+        module: businessModelModule,
     },
     {
         slug: 'pm',

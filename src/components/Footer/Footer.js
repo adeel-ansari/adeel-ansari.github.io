@@ -12,7 +12,7 @@ const Footer = () => (
         <p>
             © 2026 Adeel Ansari. My own code is available under the{' '}
             <a href={`${REPO}/LICENSE`}>MIT License</a>, and my own ontologies and writing under{' '}
-            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> unless a page says otherwise.
         </p>
     </footer>
 );

@@ -5,6 +5,7 @@ import { ONTOLOGY_BY_SLUG } from '../../ontology/registry';
 import OntologyGridView from './OntologyGridView';
 import OntologyGraph    from './OntologyGraph';
 import HierarchyView    from './HierarchyView';
+import CanvasView       from './CanvasView';
 import CascadeView      from '../Tabview/CascadeView';
 import './OntologyDetailPage.css';
 
@@ -56,6 +57,14 @@ const OntologyDetailPage = () => {
                     </Tab>
                 )}
 
+                {data.canvas && (
+                    <Tab eventKey="canvas" title="Canvas">
+                        <div className="onto-tab-body">
+                            <CanvasView ontologyModule={ont} />
+                        </div>
+                    </Tab>
+                )}
+
                 <Tab eventKey="classes" title="Classes">
                     <div className="onto-tab-body">
                         <OntologyGridView ontologyModule={ont} />
@@ -64,6 +73,12 @@ const OntologyDetailPage = () => {
             </Tabs>
 
             <p className="onto-detail-citation">{data.citation}</p>
+            {data.license && (
+                <p className="onto-detail-citation">
+                    {data.license.note} This ontology is available under{' '}
+                    <a href={data.license.url}>{data.license.name}</a>.
+                </p>
+            )}
         </div>
     );
 };
