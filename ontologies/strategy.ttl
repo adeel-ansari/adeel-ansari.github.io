@@ -13,11 +13,15 @@
     dcterms:title "Strategy Ontology (Playing to Win)"@en ;
     dcterms:description "An ontology of Roger Martin's strategic choice cascade from 'Playing to Win'. A strategy is modelled as five linked choices (winning aspiration, where to play, how to win, must-have capabilities and enabling management systems) so that an organization's activities, measures and resources can be traced back to the choices they support."@en ;
     dcterms:bibliographicCitation "Lafley, A. G., and Roger L. Martin. Playing to Win: How Strategy Really Works. Harvard Business Review Press, 2013."@en ;
-    owl:versionInfo "1.0.0" .
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:rights "Copyright 2026 Adeel Ansari. The license covers only original contributions, not the cited works. Independent work, not affiliated with or endorsed by the authors or publishers of those works."@en ;
+    owl:versionInfo "1.1.0" .
 
 dcterms:title rdf:type owl:AnnotationProperty .
 dcterms:description rdf:type owl:AnnotationProperty .
 dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .
+dcterms:license rdf:type owl:AnnotationProperty .
+dcterms:rights rdf:type owl:AnnotationProperty .
 
 #################################################################
 #    Classes
@@ -25,8 +29,14 @@ dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .
 
 :Strategy rdf:type owl:Class ;
     rdfs:label "Strategy"@en ;
-    dcterms:description "In 'Playing to Win', strategy is defined as an integrated set of choices that uniquely positions the firm in its industry so as to create sustainable advantage and superior value relative to the competition. A strategy is made of the five cascade choices, and strategies nest: the choices at one level of the organization set the context for the level below."@en ;
+    dcterms:description "A connected set of decisions about what an organization will and won't do in order to win. It is made of the five cascade choices, which have to fit together, and strategies nest: the choices at one level of the organization set the context for the level below."@en ;
     dcterms:bibliographicCitation "Lafley, A. G., and Roger L. Martin. Playing to Win: How Strategy Really Works. Harvard Business Review Press, 2013."@en .
+
+:FunctionalStrategy rdf:type owl:Class ;
+    rdfs:subClassOf :Strategy ;
+    rdfs:label "Functional Strategy"@en ;
+    dcterms:description "The strategy of a department or function such as technology, people or marketing. It makes its own five cascade choices, nested under the strategy it serves. Its first job is to supply the must-have capabilities, and run the enabling management systems, that the level above depends on."@en ;
+    dcterms:bibliographicCitation "Martin, Roger L. Functional Strategy. 2025. https://rogerlmartin.substack.com/p/functional-strategy-a12fec9e8440"@en .
 
 :WinningAspiration rdf:type owl:Class ;
     rdfs:label "Winning Aspiration"@en ;
@@ -147,6 +157,11 @@ dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .
     rdfs:label "Organization"@en ;
     dcterms:description "An organization, as defined by the W3C Organization Ontology, that makes and follows strategic choices."@en .
 
+<http://www.w3.org/ns/org#OrganizationalUnit> rdf:type owl:Class ;
+    rdfs:subClassOf <http://www.w3.org/ns/org#Organization> ;
+    rdfs:label "Organizational Unit"@en ;
+    dcterms:description "A department, function or business unit that is part of a larger organization, as defined by the W3C Organization Ontology. Each unit can have its own strategy."@en .
+
 :Competitor rdf:type owl:Class ;
     rdfs:subClassOf <http://www.w3.org/ns/org#Organization> ;
     rdfs:label "Competitor"@en ;
@@ -191,6 +206,12 @@ dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .
     rdfs:label "Organization.activitySystem"@en ;
     dcterms:description "The activity system the organization has built to deliver its strategy."@en .
 
+:OrganizationalUnit.unitOf rdf:type owl:ObjectProperty ;
+    rdfs:domain <http://www.w3.org/ns/org#OrganizationalUnit> ;
+    rdfs:range <http://www.w3.org/ns/org#Organization> ;
+    rdfs:label "OrganizationalUnit.unitOf"@en ;
+    dcterms:description "The organization this unit is part of."@en .
+
 :Strategy.winningAspiration rdf:type owl:ObjectProperty ;
     rdfs:domain :Strategy ;
     rdfs:range :WinningAspiration ;
@@ -226,6 +247,36 @@ dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .
     rdfs:range :Strategy ;
     rdfs:label "Strategy.parentStrategy"@en ;
     dcterms:description "The strategy one level up in the organization (for example corporate above business unit, business unit above brand). The parent's where-to-play and how-to-win choices set the context and aspiration for this strategy, which is how choices cascade through the organization."@en .
+
+:Strategy.informs rdf:type owl:ObjectProperty ;
+    rdfs:domain :Strategy ;
+    rdfs:range :Strategy ;
+    rdfs:label "Strategy.informs"@en ;
+    dcterms:description "The strategy one level up that this strategy feeds back to. Choices flow down, but what a lower level learns can show that a higher choice needs to change."@en .
+
+:FunctionalStrategy.suppliesCapability rdf:type owl:ObjectProperty ;
+    rdfs:domain :FunctionalStrategy ;
+    rdfs:range :CoreCapability ;
+    rdfs:label "FunctionalStrategy.suppliesCapability"@en ;
+    dcterms:description "A must-have capability of the parent strategy that this function supplies. A functional strategy that supplies none is not aligned upward."@en .
+
+:FunctionalStrategy.runsManagementSystem rdf:type owl:ObjectProperty ;
+    rdfs:domain :FunctionalStrategy ;
+    rdfs:range :ManagementSystem ;
+    rdfs:label "FunctionalStrategy.runsManagementSystem"@en ;
+    dcterms:description "An enabling management system of the parent strategy that this function runs."@en .
+
+:FunctionalStrategy.internalCustomer rdf:type owl:ObjectProperty ;
+    rdfs:domain :FunctionalStrategy ;
+    rdfs:range :InternalCustomer ;
+    rdfs:label "FunctionalStrategy.internalCustomer"@en ;
+    dcterms:description "The parts of the organization this function exists to serve."@en .
+
+:WinningAspiration.supportsChoice rdf:type owl:ObjectProperty ;
+    rdfs:domain :WinningAspiration ;
+    rdfs:range :HowToWin ;
+    rdfs:label "WinningAspiration.supportsChoice"@en ;
+    dcterms:description "The how-to-win choice, one level up, that this aspiration helps to deliver."@en .
 
 :WinningAspiration.consumerContext rdf:type owl:ObjectProperty ;
     rdfs:domain :WinningAspiration ;
@@ -392,6 +443,12 @@ dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .
     rdfs:range xsd:dateTime ;
     rdfs:label "Strategy.endDate"@en ;
     dcterms:description "When the organization stopped following this strategy."@en .
+
+:Strategy.level rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Strategy ;
+    rdfs:range xsd:string ;
+    rdfs:label "Strategy.level"@en ;
+    dcterms:description "The level of the organization the strategy belongs to, for example corporate, business unit or function."@en .
 
 :WinningAspiration.aspirationStatement rdf:type owl:DatatypeProperty ;
     rdfs:domain :WinningAspiration ;
