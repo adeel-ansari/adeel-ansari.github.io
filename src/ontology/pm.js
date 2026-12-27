@@ -1,11 +1,11 @@
 import data from './projectmanagement.json';
 
 export const GROUP_COLORS = {
-    'Vision':    '#c47c3a',
-    'Feature':   '#7a8c5e',
-    'Execution': '#5e7d8c',
-    'Quality':   '#8c6b7a',
-    'Team':      '#9e9087',
+    'Vision':    '#9a5522',
+    'Feature':   '#66752f',
+    'Execution': '#3f6f7c',
+    'Quality':   '#7d5569',
+    'Team':      '#6f6a58',
 };
 
 export const GROUP_ORDER = Object.keys(GROUP_COLORS);

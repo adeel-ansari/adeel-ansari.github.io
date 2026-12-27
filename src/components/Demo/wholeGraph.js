@@ -4,11 +4,11 @@ import { graph } from '../../demo/tidewell';
 import { inferredLinks } from '../../demo/analytics';
 
 export const GROUP_COLORS = {
-    'Company choices':      '#5c3d1e',
-    'Company capabilities': '#9c6b5e',
-    'Departments':          '#c07a3d',
-    'Department choices':   '#7a8fa8',
-    'Work':                 '#6b8c6e',
+    'Company choices':      '#1f3a2d',
+    'Company capabilities': '#8f4f42',
+    'Departments':          '#9a5522',
+    'Department choices':   '#4f6b82',
+    'Work':                 '#4a7350',
 };
 
 export const GROUP_ORDER = Object.keys(GROUP_COLORS);

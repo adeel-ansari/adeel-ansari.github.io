@@ -4,7 +4,7 @@
     position: relative;
     width: 100%;
     height: 650px;
-    background: #faf8f4;
+    background: #fbfaf4;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
@@ -27,14 +27,14 @@
 
 .vowl-link-path {
     fill: none;
-    stroke: #c8bdb0;
+    stroke: #b9c2b4;
     stroke-width: 1.4px;
     transition: stroke 0.15s, stroke-width 0.15s;
 }
 
 .vowl-link--subclass .vowl-link-path {
     stroke-dasharray: 5 3;
-    stroke: #d9cfC4;
+    stroke: #cfd5c9;
 }
 
 .vowl-link--hi .vowl-link-path {
@@ -47,7 +47,7 @@
     fill: var(--text-muted);
     pointer-events: none;
     paint-order: stroke;
-    stroke: #faf8f4;
+    stroke: #fbfaf4;
     stroke-width: 3px;
 }
 
@@ -77,7 +77,7 @@
 .vowl-node--selected .vowl-node-shape {
     stroke: #fff;
     stroke-width: 3px;
-    filter: drop-shadow(0 0 8px rgba(192, 122, 61, 0.7));
+    filter: drop-shadow(0 0 8px rgba(154, 85, 34, 0.7));
 }
 
 .vowl-node--dim .vowl-node-shape {
@@ -129,7 +129,7 @@
 .vowl-hint {
     font-size: 0.75rem;
     color: var(--text-muted);
-    background: rgba(250, 248, 244, 0.8);
+    background: rgba(251, 250, 244, 0.8);
     padding: 2px 6px;
     border-radius: 3px;
     pointer-events: none;
@@ -138,18 +138,10 @@
 /* ── Legend ──────────────────────────────────────────────────────────────── */
 
 .vowl-legend {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: rgba(255, 255, 255, 0.88);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 8px 12px;
     display: flex;
-    flex-direction: column;
-    gap: 5px;
-    backdrop-filter: blur(4px);
-    pointer-events: none;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-bottom: 0.75rem;
 }
 
 .vowl-legend-row {
@@ -171,21 +163,17 @@
     white-space: nowrap;
 }
 
-.vowl-legend-edge {
-    margin-top: 2px;
-}
-
 .vowl-legend-line {
     width: 22px;
     height: 2px;
     flex-shrink: 0;
-    background: #b09980;
+    background: #8c9a8a;
 }
 
 .vowl-legend-line--dashed {
     background: repeating-linear-gradient(
         90deg,
-        #c8bdb0 0px, #c8bdb0 5px,
+        #b9c2b4 0px, #b9c2b4 5px,
         transparent 5px, transparent 8px
     );
 }

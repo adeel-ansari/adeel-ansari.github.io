@@ -1,12 +1,12 @@
 import data from './businessmodel.json';
 
 export const GROUP_COLORS = {
-    'Business Model': '#5c3d1e',
-    'Offer':          '#c07a3d',
-    'Customers':      '#6b8c6e',
-    'Infrastructure': '#7a8fa8',
-    'Finances':       '#9c6b5e',
-    'Strategy':       '#9e9087',
+    'Business Model': '#1f3a2d',
+    'Offer':          '#9a5522',
+    'Customers':      '#4a7350',
+    'Infrastructure': '#4f6b82',
+    'Finances':       '#8f4f42',
+    'Strategy':       '#6f6a58',
 };
 
 export const GROUP_ORDER = Object.keys(GROUP_COLORS);

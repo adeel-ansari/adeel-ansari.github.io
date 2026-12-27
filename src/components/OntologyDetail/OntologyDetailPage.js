@@ -7,6 +7,7 @@ import OntologyGraph    from './OntologyGraph';
 import HierarchyView    from './HierarchyView';
 import CanvasView       from './CanvasView';
 import CascadeView      from '../Tabview/CascadeView';
+import '../Tabview/Tabview.css';
 import './OntologyDetailPage.css';
 
 const OntologyDetailPage = () => {

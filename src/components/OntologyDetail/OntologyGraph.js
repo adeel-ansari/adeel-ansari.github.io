@@ -163,10 +163,10 @@ function OntologyGraph({ ontologyModule }) {
                 .append('path')
                 .attr('d', `M0,${-ARROW_SIZE / 2}L${ARROW_SIZE},0L0,${ARROW_SIZE / 2}`)
                 .attr('fill', color);
-        makeArrow('arr-prop',    '#b09980');
-        makeArrow('arr-sub',     '#cfc0b0');
-        makeArrow('arr-prop-hi', '#c07a3d');
-        makeArrow('arr-sub-hi',  '#c07a3d');
+        makeArrow('arr-prop',    '#8c9a8a');
+        makeArrow('arr-sub',     '#c2cabd');
+        makeArrow('arr-prop-hi', '#9a5522');
+        makeArrow('arr-sub-hi',  '#9a5522');
 
         // ── Edges ─────────────────────────────────────────────────────────
         const linkG  = zoomGroup.append('g').attr('class', 'vowl-links');
@@ -338,29 +338,8 @@ function OntologyGraph({ ontologyModule }) {
     }, [selectedId]);
 
     return (
-        <div className="vowl-wrap">
-            <svg ref={svgRef} className="vowl-svg" />
-
-            {/* Controls overlay */}
-            <div className="vowl-controls">
-                <button className="vowl-btn" onClick={fitView} title="Fit all nodes in view">
-                    ⊡ Fit
-                </button>
-                <button
-                    className="vowl-btn"
-                    onClick={() => d3.select(svgRef.current)
-                        .transition().duration(400)
-                        .call(zoomRef.current.transform, d3.zoomIdentity)}
-                    title="Reset zoom"
-                >
-                    1:1
-                </button>
-                <span className="vowl-hint">
-                    Scroll to zoom · drag canvas to pan · click node for details · double-click to unpin
-                </span>
-            </div>
-
-            {/* Legend overlay */}
+        <>
+            {/* Legend, above the graph so that it never covers a node */}
             <div className="vowl-legend">
                 {GROUP_ORDER.map((g) => (
                     <div key={g} className="vowl-legend-row">
@@ -368,26 +347,49 @@ function OntologyGraph({ ontologyModule }) {
                         <span className="vowl-legend-name">{g}</span>
                     </div>
                 ))}
-                <div className="vowl-legend-row vowl-legend-edge">
+                <div className="vowl-legend-row">
                     <span className="vowl-legend-line vowl-legend-line--solid" />
                     <span className="vowl-legend-name">property</span>
                 </div>
                 {LAYOUT.hasSubclasses !== false && (
-                    <div className="vowl-legend-row vowl-legend-edge">
+                    <div className="vowl-legend-row">
                         <span className="vowl-legend-line vowl-legend-line--dashed" />
                         <span className="vowl-legend-name">subclass</span>
                     </div>
                 )}
             </div>
 
-            {selectedId && (
-                <NodePanel
-                    id={selectedId}
-                    ontologyModule={ontologyModule}
-                    onClose={() => setSelectedId(null)}
-                />
-            )}
-        </div>
+            <div className="vowl-wrap">
+                <svg ref={svgRef} className="vowl-svg" />
+
+                {/* Controls overlay */}
+                <div className="vowl-controls">
+                    <button className="vowl-btn" onClick={fitView} title="Fit all nodes in view">
+                        ⊡ Fit
+                    </button>
+                    <button
+                        className="vowl-btn"
+                        onClick={() => d3.select(svgRef.current)
+                            .transition().duration(400)
+                            .call(zoomRef.current.transform, d3.zoomIdentity)}
+                        title="Reset zoom"
+                    >
+                        1:1
+                    </button>
+                    <span className="vowl-hint">
+                        Scroll to zoom · drag canvas to pan · click node for details · double-click to unpin
+                    </span>
+                </div>
+
+                {selectedId && (
+                    <NodePanel
+                        id={selectedId}
+                        ontologyModule={ontologyModule}
+                        onClose={() => setSelectedId(null)}
+                    />
+                )}
+            </div>
+        </>
     );
 }
 

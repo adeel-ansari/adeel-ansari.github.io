@@ -1,6 +1,7 @@
 import React from 'react';
 import Button from 'react-bootstrap/Button';
 import { Link } from 'react-router-dom';
+import HomeGraph from './HomeGraph';
 import './Home.css';
 
 const QUESTIONS = [
@@ -13,17 +14,20 @@ const QUESTIONS = [
 const Home = () => (
     <div className="home">
         <div className="home-hero">
-            <p className="home-eyebrow">Knowledge Graphs &middot; Semantics &middot; AI</p>
-            <h1 className="home-title">Can an organization see where it’s drifting from its strategy?</h1>
-            <p className="home-lead">
-                Strategy usually lives in slide decks. The work that’s meant to deliver it lives
-                in roadmaps, backlogs, org charts and budgets. This site explores what happens
-                when we capture both in a connected knowledge graph, so that people and AI can
-                ask how well they line up.
-            </p>
-            <Button as={Link} to="/ontologies" className="home-cta">
-                Explore the ontologies
-            </Button>
+            <div>
+                <p className="home-eyebrow">Knowledge Graphs &middot; Semantics &middot; AI</p>
+                <h1 className="home-title">Can an organization see where it’s drifting from its strategy?</h1>
+                <p className="home-lead">
+                    Strategy usually lives in slide decks. The work that’s meant to deliver it lives
+                    in roadmaps, backlogs, org charts and budgets. This site explores what happens
+                    when we capture both in a connected knowledge graph, so that people and AI can
+                    ask how well they line up.
+                </p>
+                <Button as={Link} to="/ontologies" className="home-cta">
+                    Explore the ontologies
+                </Button>
+            </div>
+            <HomeGraph />
         </div>
 
         <div className="home-about">

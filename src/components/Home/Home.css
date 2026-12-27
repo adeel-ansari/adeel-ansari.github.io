@@ -1,5 +1,9 @@
 .home-hero {
-    padding: 3.5rem 0 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 3rem;
+    align-items: center;
+    padding: 2.5rem 0 3rem;
     border-bottom: 1px solid var(--border);
     margin-bottom: 3rem;
 }
@@ -67,4 +71,23 @@
 
 .home-about li strong {
     color: var(--text);
+}
+
+.home-graph {
+    display: block;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.home-graph svg { display: block; width: 100%; margin-bottom: 0.75rem; }
+.home-graph text { font-size: 13px; fill: var(--text); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.home-link { stroke: #b9c2b4; stroke-width: 2; }
+.home-link--drift { stroke: #a3271b; stroke-dasharray: 5 5; }
+.home-graph-caption span { color: var(--primary); font-weight: 600; white-space: nowrap; }
+.home-graph:hover .home-graph-caption span { text-decoration: underline; }
+
+@media (max-width: 900px) {
+    .home-hero { grid-template-columns: minmax(0, 1fr); }
+    .home-graph { max-width: 400px; }
 }

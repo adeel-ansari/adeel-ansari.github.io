@@ -1,13 +1,13 @@
 import strategy from './strategy.json';
 
 export const GROUP_COLORS = {
-    'Strategy':            '#5c3d1e',
-    'Winning Aspiration':  '#c07a3d',
-    'Where to Play':       '#6b8c6e',
-    'How to Win':          '#7a8fa8',
-    'Capabilities':        '#9c6b5e',
-    'Management Systems':  '#8b7355',
-    'Actors':              '#9e9087',
+    'Strategy':            '#1f3a2d',
+    'Winning Aspiration':  '#9a5522',
+    'Where to Play':       '#4a7350',
+    'How to Win':          '#4f6b82',
+    'Capabilities':        '#8f4f42',
+    'Management Systems':  '#7d6526',
+    'Actors':              '#6f6a58',
 };
 
 export const GROUP_ORDER = Object.keys(GROUP_COLORS);

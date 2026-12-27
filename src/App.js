@@ -2,7 +2,6 @@
 import React from 'react';
 import './App.css';
 import NavigationBar from './components/Navigation/NavigationBar';
-import 'bootstrap/dist/css/bootstrap.css';
 import OntologyHome      from './components/Ontology/OntologyHome';
 import OntologyDetailPage from './components/OntologyDetail/OntologyDetailPage';
 import Home from './components/Home/Home';

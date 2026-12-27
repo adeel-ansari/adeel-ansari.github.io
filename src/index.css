@@ -1,15 +1,15 @@
 :root {
-  --bg:            #f7f3ee;
-  --surface:       #ffffff;
-  --border:        #e2d8cc;
-  --text:          #2c1f14;
-  --text-muted:    #7d6e62;
-  --primary:       #8b5e3c;
-  --primary-hover: #7a5234;
-  --accent:        #c07a3d;
-  --nav-bg:        #2c1f14;
-  --nav-text:      #f0e8dc;
-  --nav-text-muted:#b8a898;
+  --bg:            #f6f4ec;
+  --surface:       #fffefa;
+  --border:        #d9d8c8;
+  --text:          #1f2a22;
+  --text-muted:    #566258;
+  --primary:       #2f5d46;
+  --primary-hover: #244a37;
+  --accent:        #9a5522;
+  --nav-bg:        #1f3a2d;
+  --nav-text:      #f1f0e4;
+  --nav-text-muted:#b3c4b6;
   --radius:        6px;
 }
 
@@ -41,7 +41,7 @@ a:hover {
 code {
   font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   font-size: 0.85em;
-  background: #ede7de;
+  background: #e9ebdd;
   padding: 0.1em 0.35em;
   border-radius: 3px;
   color: var(--text);
