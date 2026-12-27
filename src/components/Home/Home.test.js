@@ -1,9 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Home from './Home';
+import { TOPICS } from './topics';
 
-test('shows the graph and links it to the demo', () => {
+test('links to every section', () => {
     render(<Home />, { wrapper: MemoryRouter });
-    expect(screen.getByRole('img', { name: /strategy graph/ })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /See the demo/ })).toHaveAttribute('href', '/demo');
+    TOPICS.forEach(({ title, to, link }) => {
+        expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: `${link} →` })).toHaveAttribute('href', to);
+    });
 });

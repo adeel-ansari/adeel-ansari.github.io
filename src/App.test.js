@@ -3,7 +3,7 @@ import App from './App';
 
 test('renders the home page', () => {
   render(<App />);
-  expect(screen.getByText(/Explore Ontologies/i)).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /explorations in data sharing/i })).toBeInTheDocument();
 });
 
 test('ontology detail page renders the choice cascade without a network call', () => {

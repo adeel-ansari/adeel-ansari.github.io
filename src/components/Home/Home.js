@@ -1,59 +1,40 @@
 import React from 'react';
-import Button from 'react-bootstrap/Button';
 import { Link } from 'react-router-dom';
-import HomeGraph from './HomeGraph';
+import SharingGraph from './SharingGraph';
+import { TOPICS } from './topics';
 import './Home.css';
-
-const QUESTIONS = [
-    ['Strategic alignment', 'Which work traces back to a strategic choice, and which doesn’t?'],
-    ['Organizational alignment', 'Do teams, capabilities and management systems support the same priorities?'],
-    ['Gaps', 'Which ambitions have no capability, owner or investment behind them?'],
-    ['Drift', 'Where has day-to-day activity moved away from what we said we would do?'],
-];
 
 const Home = () => (
     <div className="home">
         <div className="home-hero">
             <div>
-                <p className="home-eyebrow">Knowledge Graphs &middot; Semantics &middot; AI</p>
-                <h1 className="home-title">Can an organization see where it’s drifting from its strategy?</h1>
+                <h1 className="home-title">Patterns, learnings and explorations in data sharing</h1>
                 <p className="home-lead">
-                    Strategy usually lives in slide decks. The work that’s meant to deliver it lives
-                    in roadmaps, backlogs, org charts and budgets. This site explores what happens
-                    when we capture both in a connected knowledge graph, so that people and AI can
-                    ask how well they line up.
+                    I’ve worked on different platforms for sharing data, and each one taught me
+                    something. This site is where I collect the architecture patterns I’ve come
+                    across, what I’ve learned from them, and new use cases I’m curious about.
                 </p>
-                <Button as={Link} to="/ontologies" className="home-cta">
-                    Explore the ontologies
-                </Button>
+                <p className="home-lead">
+                    Some of it is worked out and some of it is still an experiment. I hope it’s
+                    useful if you’re learning about this too.
+                </p>
             </div>
-            <HomeGraph />
+            <SharingGraph />
         </div>
 
-        <div className="home-about">
-            <h2>The idea</h2>
-            <p>
-                This isn’t a guide to writing strategy. It’s an experiment in making strategy{' '}
-                <em>computable</em>: describing goals, choices, capabilities, teams and work as
-                concepts with explicit relationships between them.
-            </p>
-            <p>Once those connections are written down with shared meaning, we can start to ask:</p>
-            <ul>
-                {QUESTIONS.map(([term, question]) => (
-                    <li key={term}>
-                        <strong>{term}:</strong> {question}
-                    </li>
-                ))}
-            </ul>
-
-            <h2>Where it stands</h2>
-            <p>
-                This is early, exploratory work. It starts with three models: the Strategic
-                Choice Cascade, the Business Model Canvas and Agile project management. The next step
-                is to connect them, so a line can be followed from a winning aspiration down to a
-                user story.
-            </p>
+        <h2 className="home-section">What’s here so far</h2>
+        <div className="onto-grid home-topics">
+            {TOPICS.map(({ title, description, to, link }) => (
+                <div key={to} className="onto-card">
+                    <h3 className="onto-card-title">{title}</h3>
+                    <p className="onto-card-desc">{description}</p>
+                    <Link to={to} className="onto-card-link">{link} →</Link>
+                </div>
+            ))}
         </div>
+        <p className="home-more">
+            I’ll add more patterns and notes as I write them up.
+        </p>
     </div>
 );
 

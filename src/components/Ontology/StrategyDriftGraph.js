@@ -21,7 +21,7 @@ const LINKS = [
     ['play', 'app'],
 ];
 
-const HomeGraph = () => (
+const StrategyDriftGraph = () => (
     <Link to="/demo" className="home-graph">
         <svg
             viewBox="0 0 400 340"
@@ -49,4 +49,4 @@ const HomeGraph = () => (
     </Link>
 );
 
-export default HomeGraph;
+export default StrategyDriftGraph;

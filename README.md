@@ -1,6 +1,9 @@
 # adeel-ansari.github.io
 
-A React site that publishes ontologies for modelling organizational strategy.
+A React site collecting architecture patterns, learnings and explorations in data sharing. The first section publishes ontologies for modelling
+organizational strategy, with a demo.
+
+To add a section, add a route in `src/App.js` and an entry in `src/components/Home/topics.js`.
 
 ## Strategy ontology
 
