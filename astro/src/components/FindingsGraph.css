@@ -1,0 +1,49 @@
+.fg { margin-top: 1.5rem; border-radius: 12px; overflow: hidden; background: var(--deep); color: var(--deep-text); }
+
+.fg-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--deep-raised); }
+.fg-list button { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.1rem 1.2rem; border: 0; border-top: 2px solid transparent; background: none; text-align: left; }
+.fg-list button + button { border-left: 1px solid var(--deep-raised); }
+.fg-list button:hover { background: #192f24; }
+.fg-list button[aria-pressed='true'] { background: var(--deep-raised); border-top-color: var(--signal); }
+.fg-list button:focus-visible, .fg-node:focus-visible { outline-offset: -3px; }
+.fg-list b { font-size: 0.95rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+.fg-type { font-size: 0.84rem; font-weight: 500; }
+.fg-type--conflict { color: var(--coral); }
+.fg-type--drift { color: var(--amber); }
+.fg-type--gap { color: var(--sky); }
+.fg-detail { font-size: 0.86rem; line-height: 1.5; color: var(--deep-muted); }
+
+.fg-scroll { overflow-x: auto; background: var(--dots); }
+.fg svg { display: block; width: 100%; min-width: 760px; }
+.fg-link { stroke: var(--deep-line); stroke-width: 1.5; transition: stroke 0.2s; }
+.fg-link.is-on { stroke: var(--signal); }
+.fg-link--conflict { stroke: #7a4238; stroke-dasharray: 5 5; }
+.fg-link--conflict.is-on { stroke: var(--coral); stroke-width: 2; }
+
+.fg-node { --c: var(--deep-text); cursor: pointer; }
+.fg-node--WinningAspiration { --c: var(--amber); }
+.fg-node--Measure { --c: #dcc472; }
+.fg-node--WhereToPlay { --c: var(--signal); }
+.fg-node--Exclusion { --c: var(--coral); }
+.fg-node--HowToWin { --c: var(--sky); }
+.fg-node--CoreCapability { --c: #dba793; }
+.fg-node--ManagementSystem { --c: #c4bfa8; }
+.fg-node--Epic { --c: #bccd76; }
+.fg-node circle { fill: var(--deep); stroke: var(--c); stroke-width: 2; transition: fill 0.2s; }
+.fg-node.is-on circle, .fg-node:hover circle { fill: var(--c); }
+.fg-node .fg-halo { stroke: none; fill: transparent; opacity: 0.22; }
+.fg-node text { fill: var(--deep-muted); font-size: 11.5px; text-anchor: middle; paint-order: stroke; stroke: var(--deep); stroke-width: 4px; }
+.fg-node.is-on text { fill: #fff; }
+.fg-node .fg-points { font-weight: 600; fill: var(--amber) !important; }
+
+.fg-caption { margin: 0; padding: 0.9rem 1.2rem; border-top: 1px solid var(--deep-raised); font-size: 0.86rem; color: var(--deep-muted); }
+.fg-caption b { color: var(--deep-text); font-weight: 600; }
+
+@media (max-width: 1100px) {
+    .fg-list { grid-template-columns: minmax(0, 1fr); }
+    .fg-list button { border-top: 0; border-left: 2px solid transparent; padding: 0.8rem 1.1rem; }
+    .fg-list button + button { border-left: 2px solid transparent; border-top: 1px solid var(--deep-raised); }
+    .fg-list button[aria-pressed='true'] { border-left-color: var(--signal); }
+    .fg-list button[aria-pressed='false'] .fg-detail { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fg * { transition: none !important; } }

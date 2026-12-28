@@ -1,0 +1,19 @@
+---
+import { PART } from '../data/walkthrough';
+const { current, written, headings } = Astro.props;
+---
+<nav class="chapters" aria-label="Chapters">
+    <h2>{PART.title}</h2>
+    <ol>
+        {PART.chapters.map(({ slug, title, hasSkill }) => (
+            <li class:list={{ written: written.includes(slug), current: slug === current }}>
+                {written.includes(slug)
+                    ? <a href={`/walkthrough/${slug}`} aria-current={slug === current ? 'page' : undefined}>{title}{hasSkill && <small>includes a skill</small>}</a>
+                    : <span>{title}<small>not written yet</small></span>}
+                {slug === current && (
+                    <ul>{headings.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+                )}
+            </li>
+        ))}
+    </ol>
+</nav>

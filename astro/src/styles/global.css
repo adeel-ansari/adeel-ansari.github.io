@@ -1,0 +1,60 @@
+/* Forest and cream. The `deep` colours are for the dark panels. */
+:root {
+    --bg: #f6f4ec;
+    --surface: #fffefa;
+    --tint: #eef0e2;
+    --border: #d9d8c8;
+    --line: #8d9c8c;
+    --text: #1f2a22;
+    --text-muted: #566258;
+    --primary: #2f5d46;
+    --accent: #9a5522;
+    --deep: #14261d;
+    --deep-raised: #1f3a2d;
+    --deep-line: #38584a;
+    --deep-text: #eef0e2;
+    --deep-muted: #a9bcae;
+    --signal: #a5d6a0;
+    --coral: #f59a87;
+    --amber: #e6b07c;
+    --sky: #9dc3e0;
+    --dots: radial-gradient(#24402f 1px, transparent 1px) 0 0 / 20px 20px var(--deep);
+    --radius: 8px;
+    --sans: 'Geist Variable', system-ui, sans-serif;
+    --mono: 'Geist Mono Variable', ui-monospace, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0 0 1rem; }
+a { color: var(--primary); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); }
+button { font: inherit; color: inherit; cursor: pointer; }
+code, pre { font-family: var(--mono); }
+code { font-size: 0.87em; background: var(--tint); padding: 0.1em 0.35em; border-radius: 4px; }
+:focus-visible { outline: 3px solid #d39a63; outline-offset: 2px; }
+.small { font-size: 0.88rem; color: var(--text-muted); }
+
+.skip { position: absolute; left: -999px; z-index: 3; padding: 0.6rem 1rem; background: var(--surface); }
+.skip:focus { left: 0.5rem; top: 0.5rem; }
+
+.top { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding: 0.65rem 1.5rem; background: var(--deep); }
+.top a { text-decoration: none; }
+.top-name { color: var(--deep-text); font-weight: 600; letter-spacing: -0.015em; }
+.top nav { display: flex; }
+.top nav a { padding: 0.35rem 0.75rem; border-radius: var(--radius); color: var(--deep-muted); font-size: 0.9rem; }
+.top a:hover { color: #fff; }
+.top nav a[aria-current] { color: var(--signal); background: var(--deep-raised); }
+
+main { padding: 2.75rem 1.5rem 4rem; }
+.foot { border-top: 1px solid var(--border); padding: 1.5rem; color: var(--text-muted); font-size: 0.85rem; }
+.foot p { max-width: 80ch; margin: 0 auto 0.5rem; }
+
+@media (max-width: 560px) {
+    .top { padding: 0.6rem 1rem 0.4rem; }
+    .top nav { margin-left: -0.6rem; }
+    .top nav a { padding: 0.35rem 0.6rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+}

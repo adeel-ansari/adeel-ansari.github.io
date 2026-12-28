@@ -1,0 +1,46 @@
+---
+title: Do our choices hold together?
+description: Asking AI whether the parts of a strategy agree with each other, using a skill you can copy and try.
+---
+import Skill from '../../components/Skill.astro';
+import FlowChart from '../../components/FlowChart.astro';
+import FindingsGraph from '../../components/FindingsGraph.jsx';
+import guide from '../../data/checkStrategyGuide';
+import { EXCERPT, FINDINGS } from '../../data/tidewellFindings';
+
+<div class="lead">
+
+Once a strategy is written in [a structure that AI can read](https://adeel-ansari.github.io/#/ontologies/strategy), we can ask whether its parts agree with each other.
+
+</div>
+
+Rereading my own strategy isn’t much of a check, because I see what I meant to say. So I wrote down how I’d want someone to check it, step by step, as a skill: a plain text file that tells an AI how to do a task.
+
+<FlowChart
+  label="The skill maps the strategy's choices, runs seven checks, then looks for an innocent explanation for each problem. If there is none it reports a finding, if it can't tell it asks a question, and if there is one it drops the problem."
+  chart={`
+    flowchart LR
+      A[Strategy and work] --> B[Map the choices]
+      B --> C[Run seven checks]
+      C --> D{Harmless?}
+      D -->|No| E[Report it]:::conflict
+      D -->|Can't tell| F[Ask about it]:::question
+      D -->|Yes| G[Drop it]:::fine
+  `}
+/>
+
+## The skill
+
+<Skill name="check-strategy" files={['SKILL.md', 'references/strategy-structure.md']} guide={guide} />
+
+## What it found
+
+I tried it on [Tidewell Health](https://adeel-ansari.github.io/#/demo), a fictitious company I’d already checked with fixed rules, so I could tell what it missed. These are the main findings, shortened. Pick one to see where it sits in the strategy, or pick any circle to see what it connects to.
+
+<FindingsGraph client:visible findings={FINDINGS} nodes={EXCERPT.nodes} links={EXCERPT.links} />
+
+## What it got wrong
+
+It said a “reliability review” covered privacy, which nothing in the document supports. Some reports also opened with rough notes, although the skill asks for none. It’s a good reason to check the evidence behind each finding, not only the headline.
+
+<p class="small">Tested in December 2026 with Claude Sonnet 4.6. Other models may answer differently.</p>

@@ -1,0 +1,34 @@
+.walk { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 3.5rem; max-width: 1320px; margin: 0 auto; }
+.walk-side > nav { position: sticky; top: 5.5rem; }
+.walk-menu { display: none; }
+
+/* The chapter list is itself a small graph: filled circles are written. */
+.chapters h2 { font-size: 0.95rem; letter-spacing: -0.01em; margin-bottom: 1rem; }
+.chapters ol, .chapters ul { list-style: none; margin: 0; padding: 0; }
+.chapters ol > li { position: relative; padding: 0 0 1.1rem 1.6rem; font-size: 0.92rem; line-height: 1.4; color: var(--text-muted); }
+.chapters ol > li::before { content: ''; position: absolute; left: 0; top: 0.25rem; width: 0.8rem; height: 0.8rem; border: 1.5px solid var(--line); border-radius: 50%; }
+.chapters ol > li:not(:last-child)::after { content: ''; position: absolute; left: calc(0.4rem - 0.75px); top: 1.05rem; bottom: -0.25rem; width: 1.5px; background: #c6cbb9; }
+.chapters ol > li.written::before { border-color: var(--primary); background: var(--primary); }
+.chapters ol > li.current::before { box-shadow: 0 0 0 4px #cfdcc6; }
+.chapters a { text-decoration: none; }
+.chapters a[aria-current] { color: var(--text); font-weight: 600; }
+.chapters small { display: block; font-size: 0.82rem; font-weight: 400; color: var(--text-muted); }
+.chapters a small { color: var(--accent); }
+.chapters ul { margin-top: 0.5rem; }
+.chapters ul a { display: block; padding: 0.2rem 0; font-size: 0.87rem; color: var(--text-muted); }
+.chapters ul a:hover { color: var(--accent); }
+
+.walk-main { min-width: 0; }
+.walk-main > h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.04em; line-height: 1.08; margin: 0 0 1.25rem; }
+.walk-main > h2 { font-size: 1.55rem; letter-spacing: -0.03em; margin: 3.5rem 0 1rem; }
+.walk-main > p, .walk-main > .lead { max-width: 660px; }
+.walk-main > .lead, .walk-main > .lead > p { font-size: 1.2rem; line-height: 1.55; color: var(--text-muted); }
+.walk-steps { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--border); margin-top: 3rem; padding-top: 1.25rem; }
+
+@media (max-width: 960px) {
+    .walk { display: block; }
+    .walk-side { display: none; }
+    .walk-menu { display: block; margin-bottom: 1.75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .walk-menu > summary { padding: 0.75rem 1rem; font-weight: 600; cursor: pointer; }
+    .walk-menu > nav { padding: 0.5rem 1rem 0; }
+}

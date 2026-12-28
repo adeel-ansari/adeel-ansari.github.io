@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ChapterNav from '../../components/ChapterNav.astro';
+import { PART } from '../../data/walkthrough';
+import '../../styles/walkthrough.css';
+
+export async function getStaticPaths() {
+    const entries = await getCollection('walkthrough');
+    const written = entries.map((entry) => entry.id);
+    return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry, written } }));
+}
+
+const { entry, written } = Astro.props;
+const { Content, headings } = await render(entry);
+const index = PART.chapters.findIndex((c) => c.slug === entry.id);
+if (index < 0) throw new Error(`Add ${entry.id} to src/data/walkthrough.js`);
+
+const [previous, next] = [PART.chapters[index - 1], PART.chapters[index + 1]]
+    .map((c) => (c && written.includes(c.slug) ? c : undefined));
+const nav = { current: entry.id, written, headings: headings.filter((h) => h.depth === 2) };
+---
+<Base title={entry.data.title} description={entry.data.description}>
+    <div class="walk">
+        <div class="walk-side"><ChapterNav {...nav} /></div>
+        <details class="walk-menu">
+            <summary>All chapters</summary>
+            <ChapterNav {...nav} />
+        </details>
+        <article class="walk-main">
+            <p class="small">{PART.title}, chapter {index + 1} of {PART.chapters.length}</p>
+            <h1>{entry.data.title}</h1>
+            <Content />
+            {(previous || next) && (
+                <div class="walk-steps">
+                    {previous ? <a href={`/walkthrough/${previous.slug}`}>← {previous.title}</a> : <span />}
+                    {next && <a href={`/walkthrough/${next.slug}`}>{next.title} →</a>}
+                </div>
+            )}
+        </article>
+    </div>
+</Base>

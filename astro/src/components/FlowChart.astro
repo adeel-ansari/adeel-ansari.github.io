@@ -1,0 +1,12 @@
+---
+// Drawn while the site builds, so readers download a picture and not a drawing
+// library. Narrow screens get a top-down version.
+import { drawFlowChart } from '../lib/flowChart';
+import './FlowChart.css';
+
+const { chart, label } = Astro.props;
+---
+<figure class="flow" role="img" aria-label={label}>
+    <div class="flow-wide" aria-hidden="true" set:html={drawFlowChart(chart, 'LR')} />
+    <div class="flow-tall" aria-hidden="true" set:html={drawFlowChart(chart, 'TD')} />
+</figure>
