@@ -16,8 +16,10 @@ const { Content, headings } = await render(entry);
 const index = PART.chapters.findIndex((c) => c.slug === entry.id);
 if (index < 0) throw new Error(`Add ${entry.id} to src/data/walkthrough.js`);
 
-const [previous, next] = [PART.chapters[index - 1], PART.chapters[index + 1]]
-    .map((c) => (c && written.includes(c.slug) ? c : undefined));
+// Skip over chapters that aren't written yet.
+const isWritten = (c) => written.includes(c.slug);
+const previous = PART.chapters.slice(0, index).findLast(isWritten);
+const next = PART.chapters.slice(index + 1).find(isWritten);
 const nav = { current: entry.id, written, headings: headings.filter((h) => h.depth === 2) };
 ---
 <Base title={entry.data.title} description={entry.data.description}>

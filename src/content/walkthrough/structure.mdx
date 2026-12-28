@@ -1,0 +1,59 @@
+---
+title: Give it a structure
+description: Writing a strategy as connected choices, so that people and AI can see how the pieces fit together.
+---
+import GrowingGraph from '../../components/GrowingGraph.jsx';
+import { CASCADE, STEPS } from '../../data/tidewellCascade';
+
+<div class="lead">
+
+A strategy document can tell us what was chosen. It’s much harder to see from it how the choices, and the work behind them, connect.
+
+</div>
+
+I first saw a structured way to record strategy during my MBA at Rotman, where Roger Martin was the outgoing dean. His book with A.G. Lafley, *Playing to Win*, treats a strategy as five choices that depend on each other.
+
+Later I worked with ontologies, which write down concepts and how they relate, so that software can work out things nobody typed in. I thought the idea was great, but the investment in semantic technologies wasn’t there.
+
+Now there’s renewed interest, because that kind of structure can help AI give better answers. So I went back to it and recorded the strategy framework as [an ontology](/ontologies/strategy). I’m curious how well AI can interpret an organization’s strategy when it’s written this way, and what else becomes possible.
+
+## The problem I keep seeing
+
+It isn’t only platform strategy. In a lot of work, it’s difficult to see how all the pieces connect to one strategy and one approach to winning. There’s a strategy, and there are user stories and tasks, but little that joins them.
+
+Having them connected helps at every level. Someone leading the organization can see whether the work adds up to the strategy. Someone picking up a task can see what it’s for.
+
+## Five choices, one at a time
+
+Here is part of the strategy of Tidewell Health, a fictitious company I use for [the demo](/demo). The outlines show the kinds of choices to make. Each step fills some of them in, and then adds the work.
+
+<GrowingGraph client:visible steps={STEPS} nodes={CASCADE.nodes} links={CASCADE.links} label="Tidewell’s strategy as a graph, from its aspiration at the top to its work at the bottom" />
+
+## Written so that software can read it
+
+In a document, this might be one sentence: “We’ll win with nurse-led care for rural adults.” A person can fill in the connections. In an ontology, we write them down:
+
+```turtle
+tidewell:NurseTeams  a strat:CoreCapability ;
+    strat:CoreCapability.enables  tidewell:NurseLedCare .
+
+tidewell:NurseLedCare  a strat:HowToWin ;
+    strat:HowToWin.appliesTo  tidewell:RuralAdults .
+
+tidewell:RuralAdults  a strat:WhereToPlay ;
+    strat:WhereToPlay.servesAspiration  tidewell:ContinuousCare .
+```
+
+The first line says that running nurse teams is a capability, and the second says what it enables. Each kind of choice has a shared definition, such as [CoreCapability](/ontologies/strategy#CoreCapability) or [HowToWin](/ontologies/strategy#HowToWin), so a person, a program and an AI can all read it the same way.
+
+With the links written down, we can ask questions by following them:
+
+- Which work leads up to a choice, and which doesn’t?
+- Which choices have nothing behind them?
+- If we change one choice, what else does it touch?
+
+## What it doesn’t do
+
+A structure doesn’t make a strategy a good one. Someone also has to write the links and keep them up to date, and a wrong link leads to a wrong answer. Whether AI can make that effort small enough to be worth it is one of the things I’d like to find out.
+
+There’s a gap in my own version too. The five choices come from the strategy ontology, but the links from work to capabilities exist only in the demo. Joining the strategy and project management ontologies is still to do.

@@ -7,7 +7,7 @@ const { title, description, type = 'article' } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const REPO = 'https://github.com/adeel-ansari/adeel-ansari.github.io/blob/master';
 
-const PAGES = [['Home', '/'], ['Walkthrough', '/walkthrough/check-strategy'], ['Ontologies', '/ontologies'], ['Demo', '/demo']];
+const PAGES = [['Home', '/'], ['Walkthrough', '/walkthrough/structure'], ['Ontologies', '/ontologies'], ['Demo', '/demo']];
 const section = Astro.url.pathname.split('/')[1];
 const active = (href) => href.split('/')[1] === section;
 ---

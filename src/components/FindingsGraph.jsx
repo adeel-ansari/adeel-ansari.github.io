@@ -1,13 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { TYPES } from '../data/types';
-import { onDark } from '../data/colors';
-import { pressable, wrap } from '../lib/wrap';
+import PlacedGraph from './PlacedGraph';
 import './FindingsGraph.css';
 
 /** Findings on one side, the strategy graph on the other: picking a finding lights up its part of the graph. */
 export default function FindingsGraph({ findings, nodes, links }) {
     const [picked, setPicked] = useState({ finding: 0 });
-    const scroller = useRef(null);
     const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
 
     const node = byId[picked.node];
@@ -16,15 +14,6 @@ export default function FindingsGraph({ findings, nodes, links }) {
         ? [node.id, ...connected.flatMap((l) => [l.source, l.target])]
         : findings[picked.finding].nodes);
     const isLit = (l) => (node ? connected.includes(l) : lit.has(l.source) && lit.has(l.target));
-
-    // On a small screen the graph is wider than its frame, so bring the lit part into view.
-    useEffect(() => {
-        const frame = scroller.current;
-        if (picked.node || frame.scrollWidth <= frame.clientWidth) return;
-        const xs = findings[picked.finding].nodes.map((id) => byId[id].x);
-        const middle = (Math.min(...xs) + Math.max(...xs)) / 2 / 950;
-        frame.scrollTo({ left: middle * frame.scrollWidth - frame.clientWidth / 2 });
-    }, [picked]);
 
     return (
         <div className="fg">
@@ -40,44 +29,12 @@ export default function FindingsGraph({ findings, nodes, links }) {
                     );
                 })}
             </div>
-            <div className="fg-scroll" ref={scroller}>
-                <svg viewBox="0 0 950 480" role="group" aria-label="Part of Tidewell’s strategy graph">
-                    {links.map((l) => {
-                        const a = byId[l.source], b = byId[l.target];
-                        return (
-                            <line
-                                key={`${l.source}-${l.label}-${l.target}`}
-                                x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-                                className={`fg-link${l.label === 'conflicts with' ? ' fg-link--conflict' : ''}${isLit(l) ? ' is-on' : ''}`}
-                            />
-                        );
-                    })}
-                    {nodes.map((n) => {
-                        const lines = wrap(n.label);
-                        const on = lit.has(n.id);
-                        const pick = () => setPicked({ ...picked, node: n.id === picked.node ? undefined : n.id });
-                        return (
-                            <g
-                                key={n.id}
-                                className={`fg-node${on ? ' is-on' : ''}`}
-                                style={{ '--c': onDark(TYPES[n.type][1]) }}
-                                aria-pressed={n.id === picked.node}
-                                aria-label={`${TYPES[n.type][0]}: ${n.label}`}
-                                {...pressable(pick)}
-                            >
-                                <circle className="fg-halo" cx={n.x} cy={n.y} r="17" />
-                                <circle cx={n.x} cy={n.y} r="9" />
-                                {lines.map((line, i) => <text key={line} x={n.x} y={n.y + 26 + i * 13}>{line}</text>)}
-                                {n.points && on && (
-                                    <text className="fg-points" x={n.x} y={n.y + 26 + lines.length * 13}>
-                                        {n.points[0]} → {n.points[n.points.length - 1]} points
-                                    </text>
-                                )}
-                            </g>
-                        );
-                    })}
-                </svg>
-            </div>
+            <PlacedGraph
+                nodes={nodes} links={links} lit={lit} isLit={isLit} height={480}
+                picked={picked.node}
+                onPick={(id) => setPicked({ ...picked, node: id === picked.node ? undefined : id })}
+                label="Part of Tidewell’s strategy graph"
+            />
             <p className="fg-caption" aria-live="polite">
                 {node ? (
                     <>

@@ -7,6 +7,7 @@ import { parseSkill } from './src/lib/skill.js';
 import { findings } from './src/demo/analytics.js';
 import { graph } from './src/demo/tidewell.js';
 import { drawFlowChart } from './src/lib/flowChart.js';
+import { CASCADE, STEPS } from './src/data/tidewellCascade.js';
 import { EXCERPT, FINDINGS } from './src/data/tidewellFindings.js';
 
 const page = fs.readFileSync('dist/walkthrough/check-strategy/index.html', 'utf8');
@@ -89,4 +90,19 @@ test('the demos show the same findings as the rules', () => {
 test('GitHub Pages is told to serve the files as they are', () => {
     // Without this it hides /_astro and turns SKILL.md into a web page.
     assert.ok(fs.existsSync('dist/.nojekyll'));
+});
+
+test('the growing graph adds every circle once, and its path follows real links', () => {
+    const added = STEPS.flatMap((s) => s.adds);
+    assert.deepEqual([...added].sort(), CASCADE.nodes.map((n) => n.id).sort());
+    const { trace } = STEPS.at(-1);
+    trace.slice(1).forEach((id, i) => assert.ok(CASCADE.links.some((l) => l.source === trace[i] && l.target === id), id));
+    assert.ok(!CASCADE.links.some((l) => l.source === 'e-office'));
+});
+
+test('the ontology terms in the example are real', () => {
+    const { classes, properties } = JSON.parse(fs.readFileSync('src/ontology/strategy.json', 'utf8'));
+    const known = new Set([...classes.map((c) => c.id), ...properties.map((p) => p.id)]);
+    const text = fs.readFileSync('src/content/walkthrough/structure.mdx', 'utf8');
+    for (const [, term] of text.matchAll(/strat:([\w.]+\w)/g)) assert.ok(known.has(term), term);
 });

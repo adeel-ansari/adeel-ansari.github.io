@@ -20,9 +20,11 @@
 .fg-link--conflict { stroke: #7a4238; stroke-dasharray: 5 5; }
 .fg-link--conflict.is-on { stroke: var(--coral); stroke-width: 2; }
 
-.fg-node { --c: var(--deep-text); cursor: pointer; }
+.fg-node--pick { cursor: pointer; }
+.fg-later circle { fill: none; stroke: #5d8070; stroke-width: 1.5; stroke-dasharray: 3 4; }
+.fg-later text { fill: #86a092; font-size: 11.5px; text-anchor: middle; }
 .fg-node circle { fill: var(--deep); stroke: var(--c); stroke-width: 2; transition: fill 0.2s; }
-.fg-node.is-on circle, .fg-node:hover circle { fill: var(--c); }
+.fg-node.is-on circle, .fg-node--pick:hover circle { fill: var(--c); }
 .fg-node .fg-halo { stroke: none; fill: transparent; opacity: 0.22; }
 .fg-node text { fill: var(--deep-muted); font-size: 11.5px; text-anchor: middle; paint-order: stroke; stroke: var(--deep); stroke-width: 4px; }
 .fg-node.is-on text { fill: #fff; }
@@ -39,3 +41,15 @@
     .fg-list button[aria-pressed='false'] .fg-detail { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .fg * { transition: none !important; } }
+
+/* The steps of GrowingGraph */
+.steps-bar { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--deep-raised); }
+.steps-bar button { padding: 0.3rem 0.7rem; border: 0; border-radius: 6px; background: none; color: var(--deep-muted); font-size: 0.88rem; }
+.steps-bar button:hover { color: var(--deep-text); }
+.steps-bar button[aria-pressed='true'] { background: var(--deep-raised); color: var(--signal); }
+.steps-text { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; padding: 1.1rem 1.4rem; border-top: 1px solid var(--deep-raised); }
+.steps-text p { margin: 0.25rem 0 0; max-width: 640px; min-height: 4.8em; font-size: 0.94rem; line-height: 1.6; color: #c9d5c8; }
+.steps-text b { font-weight: 600; }
+.steps-text button { flex: none; padding: 0.4rem 1rem; border: 1px solid var(--signal); border-radius: 6px; background: none; color: var(--signal); font-weight: 500; }
+.steps-text button:hover { background: var(--signal); color: var(--deep); }
+@media (max-width: 760px) { .steps-text { flex-direction: column; gap: 0.75rem; } }

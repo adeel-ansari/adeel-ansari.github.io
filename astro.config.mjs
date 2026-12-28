@@ -6,8 +6,9 @@ export default defineConfig({
     site: 'https://adeel-ansari.github.io',
     integrations: [react(), mdx()],
     redirects: {
-        '/walkthrough': '/walkthrough/check-strategy',
+        '/walkthrough': '/walkthrough/structure',
         '/ontologies/project-management': '/ontologies/pm', // the name used in the ontology's own address
     },
+    markdown: { shikiConfig: { theme: 'everforest-dark' } },
     devToolbar: { enabled: false },
 });
