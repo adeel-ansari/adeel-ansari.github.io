@@ -34,7 +34,7 @@ To write a chapter, add a Markdown file to `src/content/walkthrough/` whose name
 
 ## Building and deploying
 
-You need a recent version of Node (built and tested with Node 22).
+You need Node 22.23.4 or newer.
 
 - `npm ci` installs the dependencies.
 - `npm start` runs the site locally at http://localhost:4321.
