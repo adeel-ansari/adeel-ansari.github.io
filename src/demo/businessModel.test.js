@@ -1,3 +1,4 @@
+import { expect, test } from 'vitest';
 import { modelGraph, modelNodes, modelLinks } from './businessModel';
 import { analyseModel, modelFindings } from './businessModelAnalytics';
 import ontology from '../ontology/businessmodel.json';

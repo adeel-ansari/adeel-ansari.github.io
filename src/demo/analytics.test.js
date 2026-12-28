@@ -1,3 +1,4 @@
+import { expect, test } from 'vitest';
 import { graph } from './tidewell';
 import { analyse, findings, inferredLinks, linkStatus, buildPrompt, STRATEGY_PROMPT_INTRO } from './analytics';
 

@@ -1,55 +1,33 @@
 {
-  "name": "client",
-  "version": "0.1.0",
-  "homepage": "http://adeel-ansari.github.io/",
+  "name": "adeel-ansari-site",
   "private": true,
+  "type": "module",
   "license": "SEE LICENSE IN README.md",
-  "dependencies": {
-    "@testing-library/jest-dom": "^6.4.6",
-    "@testing-library/react": "^14.3.1",
-    "@testing-library/user-event": "^14.5.2",
-    "ajv": "^8.20.0",
-    "axios": "^0.21.1",
-    "bootstrap": "^5.3.3",
-    "d3": "^6.3.1",
-    "file-system": "^2.2.2",
-    "gh-pages": "^5.0.0",
-    "marked": "^15.0.12",
-    "rdf-parse": "^1.6.1",
-    "react": "^18.3.1",
-    "react-bootstrap": "^2.10.4",
-    "react-dom": "^18.3.1",
-    "react-iframe": "^1.8.0",
-    "react-router-dom": "^6.26.2",
-    "react-scripts": "5.0.1",
-    "streamify-string": "^1.0.1",
-    "web-vitals": "^3.5.2"
-  },
   "scripts": {
-    "build:ontology": "node scripts/build-ontology-ttl.js",
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "predeploy": "npm run build:ontology && npm run build",
-    "deploy": "gh-pages -d build --dotfiles"
+    "start": "astro dev",
+    "build:ontology": "node scripts/build-ontology-ttl.cjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "astro build && vitest run",
+    "predeploy": "npm run build:ontology && npm test",
+    "deploy": "gh-pages -d dist --dotfiles"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+  "dependencies": {
+    "@astrojs/mdx": "^5.0.6",
+    "@astrojs/react": "^5.0.7",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "astro": "^6.4.8",
+    "beautiful-mermaid": "^1.1.3",
+    "d3-force": "^3.0.1",
+    "d3-selection": "^3.0.1",
+    "d3-zoom": "^3.0.1",
+    "marked": "^15.0.12",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "devDependencies": {
+    "gh-pages": "^6.3.0",
+    "vitest": "^5.1.2"
   }
 }

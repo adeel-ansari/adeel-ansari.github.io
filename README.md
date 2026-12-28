@@ -1,9 +1,10 @@
 # adeel-ansari.github.io
 
-A React site collecting architecture patterns, learnings and explorations in data sharing. The first section publishes ontologies for modelling
-organizational strategy, with a demo.
+A site collecting architecture patterns, learnings and explorations in data sharing. It has a walkthrough of architecting
+a data sharing platform, ontologies for modelling organizational strategy, and a demo.
 
-To add a section, add a route in `src/App.js` and an entry in `src/components/Home/topics.js`.
+It is built with [Astro](https://astro.build), with React for the interactive parts. Each file in `src/pages` is a page. To
+add a section, add a page there, a link in `src/layouts/Base.astro` and a card in `src/pages/index.astro`.
 
 ## Strategy ontology
 
@@ -21,18 +22,24 @@ The source is `src/ontology/businessmodel.json`, published as `public/ontologies
 
 ## Walkthrough and skills
 
-The walkthrough's chapters are listed in `src/components/Walkthrough/chapters.js`. Skills live in `public/skills/`, and the
-site shows and offers those same files. The notes beside a skill are kept in its chapter, not in the skill.
-`public/.nojekyll` stops GitHub Pages turning `SKILL.md` into a web page, which would break the skill viewer.
+To write a chapter, add a Markdown file to `src/content/walkthrough/` whose name matches a chapter in
+`src/data/walkthrough.js`. The site links to it once the file exists.
+
+- **Flow charts:** use `<FlowChart>` with [Mermaid](https://mermaid.js.org) text. Add `:::conflict`, `:::question` or
+  `:::fine` after a box to light it up. Always give the chart a `label` for people who can't see it.
+- **Skills:** these live in `public/skills/`, and `<Skill>` shows and offers those same files. The notes beside a skill are
+  kept in `src/data/`, not in the skill.
+
+`public/.nojekyll` makes GitHub Pages serve the files as they are. Without it the styles and skills don't load.
 
 ## Building and deploying
 
 You need a recent version of Node (built and tested with Node 22).
 
 - `npm ci` installs the dependencies.
-- `npm start` runs the site locally at http://localhost:3000.
-- `npm test` runs the tests.
-- `npm run deploy` regenerates the ontology files, builds the site and publishes it to the `gh-pages` branch,
+- `npm start` runs the site locally at http://localhost:4321.
+- `npm test` builds the site and runs the tests.
+- `npm run deploy` regenerates the ontology files, builds and tests the site, and publishes it to the `gh-pages` branch,
   which GitHub Pages serves.
 
 ## License

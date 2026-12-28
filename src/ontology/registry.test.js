@@ -1,3 +1,4 @@
+import { expect, test } from 'vitest';
 import { REGISTRY } from './registry';
 
 test.each(REGISTRY.map((e) => [e.slug, e.module]))('%s is internally consistent', (_, module) => {

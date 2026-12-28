@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import Canvas from '../../components/Canvas.astro';
+import Steps from '../../components/Steps.astro';
+import OntologyGraph from '../../components/OntologyGraph.jsx';
+import { arrange } from '../../lib/arrange';
+import { graphData } from '../../lib/graphData';
+import { REGISTRY } from '../../ontology/registry';
+import '../../styles/pages.css';
+import '../../styles/ontology.css';
+
+export const getStaticPaths = () => REGISTRY.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+
+const { slug, tag, title, description, module } = Astro.props.entry;
+const { default: data, GROUP_ORDER, GROUP_COLORS, classesInGroup, propertiesFor, labelFor } = module;
+const graph = arrange(graphData(module), module.LAYOUT);
+const sections = [
+    ['graph', 'Graph'],
+    data.cascade && ['cascade', 'Choice cascade'],
+    data.hierarchy && ['hierarchy', 'Hierarchy'],
+    data.canvas && ['canvas', 'Canvas'],
+    ['classes', 'Classes'],
+].filter(Boolean);
+---
+<Base title={title} description={description}>
+    <div class="page">
+        <p class="small"><a href="/ontologies">Ontologies</a> / {tag}</p>
+        <h1>{data.title}</h1>
+        <p class="lead">{data.description}</p>
+        <nav class="onto-nav" aria-label="On this page">
+            {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+            <a href={`/ontologies/${slug}.ttl`} download>Download Turtle / OWL</a>
+        </nav>
+
+        <div id="graph"><OntologyGraph client:visible {...graph} /></div>
+
+        {data.cascade && (
+            <section id="cascade">
+                <h2>Choice cascade</h2>
+                <Steps steps={data.cascade} module={module} />
+                <p class="prose">
+                    The choices are linked: each one sets the context for the next, and the links also run back
+                    up, because a choice lower in the cascade can show that a higher one needs to change.
+                </p>
+                {data.levels && (<>
+                    <h3>Cascades nest</h3>
+                    <p class="prose">
+                        Each level of the organization makes its own five choices. The level above sets the
+                        context (<code>Strategy.parentStrategy</code>), and the level below feeds back what it
+                        learns (<code>Strategy.informs</code>).
+                    </p>
+                    <ol class="levels">{data.levels.map((l) => <li><strong>{l.level}</strong>{l.summary}</li>)}</ol>
+                </>)}
+            </section>
+        )}
+
+        {data.hierarchy && (
+            <section id="hierarchy">
+                <h2>Hierarchy</h2>
+                <Steps steps={data.hierarchy} module={module} />
+                <p class="prose">
+                    The hierarchy flows top-down: themes contain epics, epics decompose into stories,
+                    and stories break into tasks. Each level provides the context that shapes the
+                    level below it.
+                </p>
+            </section>
+        )}
+
+        {data.canvas && <section id="canvas"><h2>Canvas</h2><Canvas module={module} /></section>}
+
+        <section id="classes">
+            <h2>Classes</h2>
+            <p class="prose">{data.classes.length} classes and {data.properties.length} properties. Each class has its own link, so you can point to a single definition.</p>
+            {GROUP_ORDER.map((group) => (<>
+                <h3 class="group" style={`--c: ${GROUP_COLORS[group]}`}>{group}</h3>
+                {classesInGroup(group).map((cls) => {
+                    const properties = propertiesFor(cls.id);
+                    return (
+                        <div class="class" id={cls.id}>
+                            <h4>{cls.label} <a href={`#${cls.id}`}><code>{cls.id}</code></a>{cls.subClassOf && <small>a kind of <a href={`#${cls.subClassOf}`}>{labelFor(cls.subClassOf)}</a></small>}</h4>
+                            <p>{cls.description}</p>
+                            {cls.closeMatch && (
+                                <p class="small">Close match: {cls.closeMatch.map((iri) => <a href={new URL(iri).pathname + new URL(iri).hash}>{iri.split('/').pop()}</a>)}</p>
+                            )}
+                            {properties.length > 0 && (
+                                <div class="table-wrap">
+                                    <table>
+                                        <thead><tr><th scope="col">Property</th><th scope="col">Type</th><th scope="col">Range</th><th scope="col">Description</th></tr></thead>
+                                        <tbody>
+                                            {properties.map((p) => (
+                                                <tr>
+                                                    <td><code>{p.id.split('.')[1] ?? p.id}</code></td>
+                                                    <td>{p.kind === 'object' ? 'Object' : 'Datatype'}</td>
+                                                    <td>{p.range.startsWith('xsd:') ? p.range : <a href={`#${p.range}`}>{labelFor(p.range)}</a>}</td>
+                                                    <td>{p.description}</td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
+                        </div>
+                    );
+                })}
+            </>))}
+        </section>
+
+        <p class="small citation">{data.citation}</p>
+        {data.license && <p class="small">{data.license.note} This ontology is available under <a href={data.license.url}>{data.license.name}</a>.</p>}
+    </div>
+</Base>
