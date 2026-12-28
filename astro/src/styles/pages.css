@@ -1,0 +1,33 @@
+.page { max-width: 1120px; margin: 0 auto; }
+.page--wide { max-width: 1320px; }
+.page h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.04em; line-height: 1.08; margin-bottom: 1.25rem; }
+.page h2 { font-size: 1.55rem; letter-spacing: -0.03em; margin: 3.25rem 0 0.9rem; }
+.page .lead { max-width: 640px; font-size: 1.12rem; color: var(--text-muted); }
+.prose { max-width: 660px; }
+.prose li { margin-bottom: 0.4rem; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 3.5rem; align-items: center; padding: 1rem 0; }
+.hero-graph { display: block; padding: 1.5rem 1rem; border-radius: 16px; background: var(--dots); text-decoration: none; }
+.hero-note { display: block; margin: 0.75rem 0.5rem 0; font-size: 0.87rem; line-height: 1.5; color: var(--deep-muted); }
+.hero-note b { font-weight: 500; color: var(--signal); white-space: nowrap; }
+.button { display: inline-block; margin-top: 0.5rem; padding: 0.55rem 1.2rem; border-radius: var(--radius); background: var(--primary); color: #fff; font-weight: 500; text-decoration: none; }
+.button:hover { background: var(--deep); color: var(--signal); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+.card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); text-decoration: none; transition: border-color 0.15s; }
+.card:hover { border-color: var(--primary); color: var(--text); }
+.card h3 { font-size: 1.15rem; }
+.card p { flex: 1; margin: 0; font-size: 0.94rem; line-height: 1.6; color: var(--text-muted); }
+.card-tag { font-size: 0.86rem; font-weight: 500; color: var(--accent); }
+.card-link { font-size: 0.94rem; font-weight: 500; color: var(--primary); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.5; }
+.table-wrap th, .table-wrap td { padding: 0.6rem 0.9rem; text-align: left; vertical-align: top; }
+.table-wrap thead th { background: var(--tint); font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+.table-wrap tbody tr { border-top: 1px solid var(--border); }
+
+@media (max-width: 960px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .hero-graph { max-width: 520px; }
+}

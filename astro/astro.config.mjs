@@ -1,14 +1,19 @@
+import fs from 'node:fs';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
 
+// Until the old site is removed the two share ../public, apart from its index.html.
+fs.rmSync('.public', { recursive: true, force: true });
+fs.cpSync('../public', '.public', { recursive: true, filter: (file) => !file.endsWith('index.html') });
+
 export default defineConfig({
     site: 'https://adeel-ansari.github.io',
-    // Shared with the current site until everything has moved.
-    publicDir: '../public',
+    publicDir: './.public',
     integrations: [react(), mdx()],
-    redirects: { '/walkthrough': '/walkthrough/check-strategy' },
-    // The home page hasn't moved yet, so start on the first chapter.
-    server: { open: '/walkthrough/check-strategy' },
+    redirects: {
+        '/walkthrough': '/walkthrough/check-strategy',
+        '/ontologies/project-management': '/ontologies/pm', // the name used in the ontology's own address
+    },
     devToolbar: { enabled: false },
 });

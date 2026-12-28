@@ -1,0 +1,17 @@
+.canvas {
+    display: grid; gap: 0.5rem; margin: 1.25rem 0 0.9rem;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-areas:
+        "partners partners activities activities value value relationships relationships segments segments"
+        "partners partners resources  resources  value value channels      channels      segments segments"
+        "costs    costs    costs      costs      costs revenue revenue     revenue       revenue  revenue";
+}
+.canvas-block { padding: 0.9rem; border: 1px solid var(--border); border-top: 3px solid; border-radius: var(--radius); background: var(--surface); font-size: 0.84rem; line-height: 1.5; }
+.canvas-block h3 { font-size: 0.98rem; margin-bottom: 0.4rem; }
+.canvas-block p { color: var(--text-muted); margin-bottom: 0.6rem; }
+.canvas-block ul { list-style: none; margin: 0; padding: 0; }
+.canvas-block li { margin-bottom: 0.4rem; }
+.canvas-block code { overflow-wrap: anywhere; }
+
+/* one block under another on small screens */
+@media (max-width: 800px) { .canvas { display: flex; flex-direction: column; } }

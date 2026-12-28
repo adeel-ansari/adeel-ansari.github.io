@@ -1,0 +1,24 @@
+.onto-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; font-size: 0.92rem; }
+.onto-nav a { padding: 0.35rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); text-decoration: none; }
+.onto-nav a:hover { border-color: var(--primary); }
+.onto-nav a:last-child { margin-left: auto; }
+
+.page section h3 { font-size: 1.15rem; margin: 2rem 0 0.75rem; }
+.page section li h3, .page .canvas-block h3 { margin: 0 0 0.3rem; font-size: 1.02rem; }
+.levels { list-style: none; margin: 0; padding: 0; max-width: 760px; font-size: 0.94rem; color: var(--text-muted); }
+.levels li { padding: 0.4rem 0 0.4rem 1rem; margin-bottom: 0.5rem; border-left: 2px solid var(--primary); }
+.levels li:nth-child(2) { margin-left: 1.5rem; }
+.levels li:nth-child(3) { margin-left: 3rem; }
+.levels strong { display: block; font-weight: 600; color: var(--text); }
+
+.page section .group { margin-top: 2.75rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--c); }
+.class { padding: 0.6rem 0 1.1rem; }
+.class:target { margin: 0 -1rem; padding-left: 1rem; padding-right: 1rem; border-radius: var(--radius); background: var(--tint); }
+.class h4 { font-size: 1.02rem; margin-bottom: 0.35rem; }
+.class h4 a { text-decoration: none; }
+.class h4 code { font-weight: 400; }
+.class h4 small { margin-left: 0.5rem; font-weight: 400; color: var(--text-muted); letter-spacing: 0; }
+.class > p { max-width: 760px; margin-bottom: 0.7rem; }
+.class table { min-width: 620px; }
+.class th:nth-child(1) { width: 24%; } .class th:nth-child(2) { width: 11%; } .class th:nth-child(3) { width: 20%; }
+.citation { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }

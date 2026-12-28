@@ -1,0 +1,24 @@
+---
+import Base from './Base.astro';
+import { company } from '../../../src/demo/tidewell.js';
+import '../styles/pages.css';
+import '../components/demo.css';
+
+const { title, description, current } = Astro.props;
+const TABS = [['/demo', 'Strategy & departments'], ['/demo/business-model', 'Business model']];
+---
+<Base title={title} description={description}>
+    <div class="page page--wide">
+        <p class="card-tag">Demo, with a fictitious company</p>
+        <h1>{company.name}</h1>
+        <p class="lead">{company.summary}</p>
+        <nav class="demo-tabs" aria-label="Demo pages">
+            {TABS.map(([href, label]) => <a href={href} aria-current={href === current ? 'page' : undefined}>{label}</a>)}
+        </nav>
+        <p class="prose">
+            These findings are calculated from the graph by simple rules, not by an AI model.
+            Pick one to light up its part of the graph.
+        </p>
+        <slot />
+    </div>
+</Base>

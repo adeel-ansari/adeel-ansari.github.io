@@ -1,0 +1,32 @@
+---
+// A cascade or hierarchy: numbered steps, each naming the classes that model it.
+const { steps, module: { classById, classesInGroup, GROUP_COLORS } } = Astro.props;
+---
+<ol class="steps">
+    {steps.map(({ step, classId, title, question, summary }) => {
+        const cls = classById[classId];
+        const others = classesInGroup(cls.group).filter((c) => c.id !== cls.id);
+        return (
+            <li style={`--c: ${GROUP_COLORS[cls.group]}`}>
+                <span class="number">{step}</span>
+                <h3>{title}</h3>
+                <p class="question">{question}</p>
+                <p>{summary}</p>
+                <p class="classes">{[cls, ...others].map((c) => <a href={`#${c.id}`}>{c.id}</a>)}</p>
+            </li>
+        );
+    })}
+</ol>
+<style>
+    .steps { list-style: none; margin: 0 0 1.5rem; padding: 0; max-width: 760px; }
+    li { position: relative; padding: 0 0 2rem 3.5rem; }
+    li:not(:last-child)::before { content: ''; position: absolute; left: 1rem; top: 2.2rem; bottom: 0; width: 1.5px; background: #c6cbb9; }
+    .number { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2rem; height: 2rem; border: 2px solid var(--c); border-radius: 50%; background: var(--surface); color: var(--c); font-size: 0.9rem; font-weight: 600; }
+    h3 { font-size: 1.1rem; padding-top: 0.3rem; }
+    p { margin: 0.35rem 0 0; font-size: 0.95rem; color: var(--text-muted); }
+    .question { color: var(--text); }
+    .classes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+    .classes a { padding: 0.1rem 0.5rem; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); font: 0.78rem/1.6 var(--mono); color: var(--text-muted); text-decoration: none; }
+    .classes a:first-child { border-color: var(--c); color: var(--c); }
+    .classes a:hover { border-color: var(--primary); color: var(--primary); }
+</style>

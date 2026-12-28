@@ -1,0 +1,10 @@
+---
+const { tag, title, meta, href, link } = Astro.props;
+---
+<a class="card" href={href}>
+    {tag && <span class="card-tag">{tag}</span>}
+    <h3>{title}</h3>
+    <p><slot /></p>
+    {meta && <span class="small">{meta}</span>}
+    <span class="card-link">{link} →</span>
+</a>

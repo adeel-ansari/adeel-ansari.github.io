@@ -1,0 +1,23 @@
+---
+const { nodes, links, label } = Astro.props;
+const all = Object.values(nodes);
+---
+<svg class="small-graph" viewBox="-8 0 424 346" role="img" aria-label={label}>
+    {links.map(([a, b, kind]) => <line x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} class={kind} />)}
+    {all.map(([x, y, r, color, name]) => (
+        <g style={`--c: ${color}`}>
+            {name && <circle class="halo" cx={x} cy={y} r={r * 1.7} />}
+            <circle class={name ? 'full' : 'ring'} cx={x} cy={y} r={r} />
+        </g>
+    ))}
+    {all.filter((n) => n[4]).map(([x, y, r, , name]) => <text x={x} y={y + r * 1.7 + 13}>{name}</text>)}
+</svg>
+<style>
+    .small-graph { display: block; width: 100%; }
+    line { stroke: #42655a; stroke-width: 1.3; }
+    .drift { stroke: var(--coral); stroke-width: 2; stroke-dasharray: 5 5; }
+    circle { fill: var(--c); }
+    .ring { fill: var(--deep); stroke: var(--c); stroke-width: 1.5; opacity: 0.8; }
+    .halo { opacity: 0.2; }
+    text { fill: var(--deep-text); font-size: 12.5px; text-anchor: middle; paint-order: stroke; stroke: var(--deep); stroke-width: 4px; }
+</style>

@@ -1,13 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { TYPES } from '../../../src/components/Demo/types';
+import { TYPES } from '../data/types';
+import { onDark } from '../data/colors';
+import { pressable, wrap } from '../lib/wrap';
 import './FindingsGraph.css';
-
-const wrap = (text) => text.split(' ').reduce((lines, word) => {
-    const last = lines[lines.length - 1];
-    if (last && `${last} ${word}`.length <= 21) lines[lines.length - 1] = `${last} ${word}`;
-    else lines.push(word);
-    return lines;
-}, []);
 
 /** Findings on one side, the strategy graph on the other: picking a finding lights up its part of the graph. */
 export default function FindingsGraph({ findings, nodes, links }) {
@@ -64,13 +59,11 @@ export default function FindingsGraph({ findings, nodes, links }) {
                         return (
                             <g
                                 key={n.id}
-                                className={`fg-node fg-node--${n.type}${on ? ' is-on' : ''}`}
-                                role="button" tabIndex={0} aria-pressed={n.id === picked.node}
+                                className={`fg-node${on ? ' is-on' : ''}`}
+                                style={{ '--c': onDark(TYPES[n.type][1]) }}
+                                aria-pressed={n.id === picked.node}
                                 aria-label={`${TYPES[n.type][0]}: ${n.label}`}
-                                onClick={pick}
-                                onKeyDown={(e) => {
-                                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
-                                }}
+                                {...pressable(pick)}
                             >
                                 <circle className="fg-halo" cx={n.x} cy={n.y} r="17" />
                                 <circle cx={n.x} cy={n.y} r="9" />

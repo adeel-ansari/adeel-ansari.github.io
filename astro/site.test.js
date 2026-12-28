@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { lineKinds } from './src/lib/lineKinds.js';
 import { parseSkill } from './src/lib/skill.js';
+import { findings } from '../src/demo/analytics.js';
+import { graph } from '../src/demo/tidewell.js';
 import { drawFlowChart } from './src/lib/flowChart.js';
 import { EXCERPT, FINDINGS } from './src/data/tidewellFindings.js';
 
@@ -50,4 +52,36 @@ test('a flow chart keeps every box, line and label', () => {
         assert.equal(svg.match(/class="flow-edge/g).length, 3);
         assert.ok(!/NaN|undefined/.test(svg));
     }
+});
+
+const files = fs.readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html'));
+const html = Object.fromEntries(files.map((f) => [`/${f}`.replace(/\/index\.html$/, '') || '/', fs.readFileSync(`dist/${f}`, 'utf8')]));
+
+test('every link inside the site goes somewhere, including to a place on a page', () => {
+    const broken = [];
+    for (const [from, text] of Object.entries(html)) {
+        for (const [, href] of text.matchAll(/<a [^>]*href="([^"]+)"/g)) {
+            if (/^https?:/.test(href)) continue;
+            const [path, anchor] = href.split('#');
+            const target = path ? path.replace(/(.)\/$/, '$1') : from;
+            const found = target in html || (path && fs.existsSync(`dist${path}`));
+            if (!found || (anchor && !html[target].includes(` id="${anchor}"`))) broken.push(`${from} -> ${href}`);
+        }
+    }
+    assert.deepEqual(broken, []);
+});
+
+test('every ontology page defines all of its classes', () => {
+    for (const [slug, file] of [['strategy', 'strategy'], ['business-model', 'businessmodel'], ['pm', 'projectmanagement']]) {
+        const { classes, citation } = JSON.parse(fs.readFileSync(`../src/ontology/${file}.json`, 'utf8'));
+        const text = html[`/ontologies/${slug}`];
+        for (const { id } of classes) assert.ok(text.includes(` id="${id}"`), `${slug} ${id}`);
+        assert.ok(text.includes(citation.slice(0, 12)));
+        assert.ok(!/NaN|undefined/.test(text.match(/<svg[^]*?<\/svg>/)[0]));
+    }
+});
+
+test('the demos show the same findings as the rules', () => {
+    for (const { headline } of findings(graph)) assert.ok(html['/demo'].includes(headline), headline);
+    assert.match(html['/demo/business-model'], /CC BY-SA 4\.0/);
 });

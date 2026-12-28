@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import SmallGraph from '../components/SmallGraph.astro';
+import { sharingGraph } from '../data/smallGraphs';
+import '../styles/pages.css';
+---
+<Base title="Patterns, learnings and explorations in data sharing" description="Architecture patterns, learnings and explorations in data sharing, collected by Adeel Ansari." type="website">
+    {/* Links to the old site looked like /#/demo. Send them to the same page here. */}
+    <script is:inline slot="head">
+        if (location.hash.startsWith('#/')) {
+            const path = location.hash.slice(1);
+            if (path !== '/') location.replace(path === '/ontologyDetail' ? '/ontologies/strategy' : path);
+        }
+    </script>
+    <div class="page">
+        <div class="hero">
+            <div>
+                <h1>Patterns, learnings and explorations in data sharing</h1>
+                <p class="lead">
+                    I’ve worked on different platforms for sharing data, and each one taught me
+                    something. This site is where I collect the architecture patterns I’ve come
+                    across, what I’ve learned from them, and new use cases I’m curious about.
+                </p>
+                <p class="lead">
+                    Some of it is worked out and some of it is still an experiment. I hope it’s
+                    useful if you’re learning about this too.
+                </p>
+            </div>
+            <div class="hero-graph"><SmallGraph {...sharingGraph} /></div>
+        </div>
+
+        <h2>What’s here so far</h2>
+        <div class="cards">
+            <Card title="Walkthrough" href="/walkthrough/check-strategy" link="Start reading">
+                Architecting a data sharing platform, one decision at a time. It starts with strategy, and a
+                skill that asks AI to check whether our choices hold together.
+            </Card>
+            <Card title="Ontologies and data models" href="/ontologies" link="See the ontologies">
+                An exploration of how writing down concepts, and how they relate, helps data from different
+                places fit together. The first ones cover strategy, business models and project work.
+            </Card>
+            <Card title="Demo" href="/demo" link="See the demo">
+                An experiment with a new use case: putting a fictitious company’s strategy, departments and
+                work in one knowledge graph, to see whether it can show alignment, gaps and drift.
+            </Card>
+        </div>
+        <p class="small" style="margin-top: 1.5rem">I’ll add more patterns and notes as I write them up.</p>
+    </div>
+</Base>

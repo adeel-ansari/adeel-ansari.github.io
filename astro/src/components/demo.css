@@ -1,0 +1,60 @@
+.demo-panel { margin-bottom: 0.9rem; scroll-margin-top: 4.5rem; }
+.demo-panel .fg-type { color: var(--amber); }
+.demo-panel > .legend { padding: 0.85rem 1.2rem; border-top: 1px solid var(--deep-raised); font-size: 0.84rem; color: var(--deep-muted); }
+
+.lenses { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; padding: 0.8rem 1.2rem; border-bottom: 1px solid var(--deep-raised); }
+.lenses > div { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.lenses button, .lenses select { padding: 0.3rem 0.8rem; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--deep-muted); font: 0.9rem var(--sans); }
+.lenses button:hover { color: var(--deep-text); }
+.lenses button[aria-pressed='true'] { background: var(--deep-raised); color: var(--signal); }
+.lenses select { border-color: var(--deep-line); background: var(--deep); color: var(--deep-text); }
+.lenses p { margin: 0; font-size: 0.88rem; color: var(--deep-muted); }
+
+/* scrolls sideways on narrow screens so that labels stay readable */
+.lens { overflow-x: auto; padding: 1.2rem; background: var(--dots); }
+.fg .lens svg { height: auto; min-width: 0; }
+.lens-column { fill: var(--deep-muted); font-size: 12px; font-weight: 500; }
+.lens-edge { fill: none; stroke: var(--deep-line); stroke-width: 1.3; }
+.lens-edge--weak { stroke: var(--amber); stroke-width: 1.8; stroke-dasharray: 6 4; }
+.lens-edge--conflict { stroke: var(--coral); stroke-width: 1.8; stroke-dasharray: 5 5; }
+.lens-edge--inferred { stroke: var(--signal); stroke-width: 1.8; stroke-dasharray: 8 3; }
+.lens-edge--ok.is-on { stroke: var(--signal); stroke-width: 2; }
+.lens-edge.is-off { opacity: 0.25; }
+.lens-node { cursor: pointer; }
+.lens-node rect { fill: var(--deep-raised); stroke: var(--deep-line); }
+.lens-node:hover rect, .lens-node.is-on rect { stroke: var(--c); }
+.lens-node circle { fill: var(--deep); stroke: var(--c); stroke-width: 2; }
+.lens-node.is-on circle { fill: var(--c); }
+.lens-node .lens-halo { fill: transparent; stroke: none; opacity: 0.25; }
+.lens-node text { fill: var(--deep-text); font-size: 11.5px; }
+.lens-node.is-off { opacity: 0.35; }
+.lens-key--weak { --c: var(--amber); }
+.lens-key--conflict { --c: var(--coral); }
+.lens-key--inferred { --c: var(--signal); }
+
+.demo-tabs { display: flex; gap: 1.5rem; margin: 1.75rem 0 1.5rem; border-bottom: 1px solid var(--border); }
+.demo-tabs a { padding: 0.5rem 0; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--text-muted); text-decoration: none; }
+.demo-tabs a[aria-current] { border-bottom-color: var(--primary); color: var(--text); font-weight: 600; }
+
+.demo table { min-width: 760px; }
+.demo-compare { margin-top: 1.25rem; }
+.demo-verdict { display: block; font-weight: 600; }
+.demo-verdict--ok { color: #2f6b3f; }
+.demo-verdict--off { color: #a3271b; }
+.demo-why { font-size: 0.87rem; color: var(--text-muted); }
+.demo-link { padding: 0; border: 0; background: none; color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.demo-link:hover { color: var(--accent); }
+
+.demo-canvas li { margin-bottom: 0.5rem; }
+.demo-item { width: 100%; padding: 0.45rem 0.65rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); font-size: 0.85rem; line-height: 1.4; text-align: left; }
+.demo-item:hover { border-color: var(--primary); }
+.demo-item small { display: block; font-size: 0.8rem; color: var(--text-muted); }
+.demo-item.is-flagged { border: 1px dashed #a3271b; background: #fbf1ee; }
+.demo-item.is-flagged .demo-flag { color: #a3271b; font-weight: 600; }
+.demo-item.is-on { box-shadow: 0 0 0 2px var(--primary); }
+.demo-item.is-off { opacity: 0.45; }
+
+.ask-label { display: block; margin-bottom: 0.3rem; font-weight: 600; font-size: 0.92rem; }
+.demo textarea { display: block; width: 100%; max-width: 660px; margin-bottom: 0.5rem; padding: 0.6rem 0.75rem; border: 1px solid #b9c2b4; border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; }
+.demo .button { border: 0; font: 500 0.94rem/1.6 var(--sans); }
+.ask-status { margin-left: 0.75rem; }

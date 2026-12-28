@@ -1,0 +1,22 @@
+---
+// The nine building blocks in their usual places, for the business model ontology.
+import '../styles/canvas.css';
+const { module: { default: data, classById, propertiesFor, labelFor, GROUP_COLORS } } = Astro.props;
+const blocks = new Set(data.canvas.map((b) => b.classId));
+---
+<div class="canvas">
+    {data.canvas.map(({ classId, area, title, question }) => {
+        const links = propertiesFor(classId).filter((p) => blocks.has(p.range));
+        return (
+            <section class="canvas-block" style={`grid-area: ${area}; border-top-color: ${GROUP_COLORS[classById[classId].group]}`}>
+                <h3>{title}</h3>
+                <p>{question}</p>
+                {links.length > 0 && <ul>{links.map((p) => <li><code>{p.id.split('.')[1]}</code> → {labelFor(p.range)}</li>)}</ul>}
+            </section>
+        );
+    })}
+</div>
+<p class="small">
+    Adapted from the Business Model Canvas, <a href="https://www.strategyzer.com">Strategyzer.com</a>.
+    The arrows are links to other blocks in this ontology.
+</p>

@@ -1,6 +1,6 @@
 .fg { margin-top: 1.5rem; border-radius: 12px; overflow: hidden; background: var(--deep); color: var(--deep-text); }
 
-.fg-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--deep-raised); }
+.fg-list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-bottom: 1px solid var(--deep-raised); }
 .fg-list button { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.1rem 1.2rem; border: 0; border-top: 2px solid transparent; background: none; text-align: left; }
 .fg-list button + button { border-left: 1px solid var(--deep-raised); }
 .fg-list button:hover { background: #192f24; }
@@ -21,14 +21,6 @@
 .fg-link--conflict.is-on { stroke: var(--coral); stroke-width: 2; }
 
 .fg-node { --c: var(--deep-text); cursor: pointer; }
-.fg-node--WinningAspiration { --c: var(--amber); }
-.fg-node--Measure { --c: #dcc472; }
-.fg-node--WhereToPlay { --c: var(--signal); }
-.fg-node--Exclusion { --c: var(--coral); }
-.fg-node--HowToWin { --c: var(--sky); }
-.fg-node--CoreCapability { --c: #dba793; }
-.fg-node--ManagementSystem { --c: #c4bfa8; }
-.fg-node--Epic { --c: #bccd76; }
 .fg-node circle { fill: var(--deep); stroke: var(--c); stroke-width: 2; transition: fill 0.2s; }
 .fg-node.is-on circle, .fg-node:hover circle { fill: var(--c); }
 .fg-node .fg-halo { stroke: none; fill: transparent; opacity: 0.22; }
@@ -40,7 +32,7 @@
 .fg-caption b { color: var(--deep-text); font-weight: 600; }
 
 @media (max-width: 1100px) {
-    .fg-list { grid-template-columns: minmax(0, 1fr); }
+    .fg-list { grid-auto-flow: row; }
     .fg-list button { border-top: 0; border-left: 2px solid transparent; padding: 0.8rem 1.1rem; }
     .fg-list button + button { border-left: 2px solid transparent; border-top: 1px solid var(--deep-raised); }
     .fg-list button[aria-pressed='true'] { border-left-color: var(--signal); }
