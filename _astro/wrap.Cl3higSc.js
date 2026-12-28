@@ -1,0 +1,1 @@
+var e=(e,t=21)=>e.split(` `).reduce((e,n)=>{let r=e[e.length-1];return r&&`${r} ${n}`.length<=t?e[e.length-1]=`${r} ${n}`:e.push(n),e},[]),t=e=>({role:`button`,tabIndex:0,onClick:e,onKeyDown:t=>{(t.key===`Enter`||t.key===` `)&&(t.preventDefault(),e())}});export{e as n,t};

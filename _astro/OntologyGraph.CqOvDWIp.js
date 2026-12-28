@@ -1,0 +1,1 @@
+export{t as default}from"./OntologyGraph.BkvkL0ja.js";
