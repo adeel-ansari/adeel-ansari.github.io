@@ -23,6 +23,7 @@ The source is `src/ontology/businessmodel.json`, published as `public/ontologies
 
 The walkthrough's chapters are listed in `src/components/Walkthrough/chapters.js`. Skills live in `public/skills/`, and the
 site shows and offers those same files. The notes beside a skill are kept in its chapter, not in the skill.
+`public/.nojekyll` stops GitHub Pages turning `SKILL.md` into a web page, which would break the skill viewer.
 
 ## Building and deploying
 
