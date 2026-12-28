@@ -23,7 +23,7 @@ const Home = () => (
         </div>
 
         <h2 className="home-section">What’s here so far</h2>
-        <div className="onto-grid home-topics">
+        <div className="onto-grid">
             {TOPICS.map(({ title, description, to, link }) => (
                 <div key={to} className="onto-card">
                     <h3 className="onto-card-title">{title}</h3>

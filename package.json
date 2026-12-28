@@ -14,6 +14,7 @@
     "d3": "^6.3.1",
     "file-system": "^2.2.2",
     "gh-pages": "^5.0.0",
+    "marked": "^15.0.12",
     "rdf-parse": "^1.6.1",
     "react": "^18.3.1",
     "react-bootstrap": "^2.10.4",

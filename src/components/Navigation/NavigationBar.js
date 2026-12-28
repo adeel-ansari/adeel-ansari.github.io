@@ -19,6 +19,9 @@ const NavigationBar = () => {
                         <Nav.Link as={Link} to="/" className={active('/') ? 'active' : ''}>
                             Home
                         </Nav.Link>
+                        <Nav.Link as={Link} to="/walkthrough" className={active('/walkthrough') ? 'active' : ''}>
+                            Walkthrough
+                        </Nav.Link>
                         <Nav.Link as={Link} to="/ontologies" className={active('/ontologies') ? 'active' : ''}>
                             Ontologies
                         </Nav.Link>

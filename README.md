@@ -19,6 +19,11 @@ The strategy ontology models Roger Martin's strategic choice cascade from *Playi
 Models the nine building blocks of Osterwalder and Pigneur's Business Model Canvas, linked to the strategy ontology.
 The source is `src/ontology/businessmodel.json`, published as `public/ontologies/business-model.ttl`.
 
+## Walkthrough and skills
+
+The walkthrough's chapters are listed in `src/components/Walkthrough/chapters.js`. Skills live in `public/skills/`, and the
+site shows and offers those same files. The notes beside a skill are kept in its chapter, not in the skill.
+
 ## Building and deploying
 
 You need a recent version of Node (built and tested with Node 22).
@@ -32,7 +37,7 @@ You need a recent version of Node (built and tested with Node 22).
 ## License
 
 - **Code:** [MIT](LICENSE).
-- **Ontologies and written content** (`src/ontology/*.json`, the `.ttl` files, `src/demo/tidewell.js` and the
+- **Ontologies and written content** (`src/ontology/*.json`, the `.ttl` files, `src/demo/tidewell.js`, `public/skills/` and the
   text on the site): [CC BY 4.0](LICENSE-CONTENT). Please credit Adeel Ansari and link to this site.
   The business model ontology is the exception.
 - **Business model ontology** (`src/ontology/businessmodel.json`, the `.ttl` files made from it, its canvas view, and

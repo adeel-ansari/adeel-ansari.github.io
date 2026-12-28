@@ -3,7 +3,7 @@ import { useLocation, useNavigationType } from 'react-router-dom';
 import './Layout.css';
 
 // Reading pages stay narrow; these use the whole screen.
-const WIDE_PAGES = ['/demo', '/demo/business-model'];
+const WIDE_SECTIONS = ['/demo', '/walkthrough'];
 
 export const Layout = (props) => {
     const { pathname } = useLocation();
@@ -15,7 +15,7 @@ export const Layout = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [pathname]);
 
-    const wide = WIDE_PAGES.includes(pathname);
+    const wide = WIDE_SECTIONS.some((section) => pathname.startsWith(section));
 
     return (
         <div className={wide ? 'site-layout site-layout--wide' : 'site-layout'}>

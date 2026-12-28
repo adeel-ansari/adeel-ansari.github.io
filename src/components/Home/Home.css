@@ -98,7 +98,6 @@
 
 .sharing-graph { display: block; width: 100%; }
 
-.onto-grid.home-topics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
 .home-more { color: var(--text-muted); margin-top: 1.5rem; }
 
 /* ── Cards, on both landing pages ────────────────────────────────────────── */
