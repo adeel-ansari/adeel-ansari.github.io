@@ -1,24 +1,29 @@
 ---
 import Base from './Base.astro';
 import { company } from '../demo/tidewell.js';
+import { REGISTRY } from '../ontology/registry';
 import '../styles/pages.css';
 import '../components/demo.css';
 
 const { title, description, current } = Astro.props;
 const TABS = [['/demo', 'Strategy & departments'], ['/demo/business-model', 'Business model']];
+const ontology = REGISTRY.find((entry) => entry.demo === current);
 ---
 <Base title={title} description={description}>
     <div class="page page--wide">
-        <p class="card-tag">Demo, with a fictitious company</p>
-        <h1>{company.name}</h1>
-        <p class="lead">{company.summary}</p>
+        <p class="small"><a href="/tools">Tools</a> / <a href={`/ontologies/${ontology.slug}`}>{ontology.title} ontology</a> / In use</p>
+        <h1>An ontology in use</h1>
+        <p class="lead"><slot name="lead" /></p>
         <nav class="demo-tabs" aria-label="Demo pages">
             {TABS.map(([href, label]) => <a href={href} aria-current={href === current ? 'page' : undefined}>{label}</a>)}
         </nav>
-        <p class="prose">
-            These findings are calculated from the graph by simple rules, not by an AI model.
-            Pick one to light up its part of the graph.
-        </p>
+        <div class="prose">
+            <p><b>{company.name}</b> is fictitious: {company.summary.charAt(0).toLowerCase() + company.summary.slice(1)}</p>
+            <p>
+                These findings are calculated from the graph by simple rules, not by an AI model.
+                Pick one to light up its part of the graph.
+            </p>
+        </div>
         <slot />
     </div>
 </Base>

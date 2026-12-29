@@ -30,7 +30,7 @@ const nav = { current: entry.id, written, headings: headings.filter((h) => h.dep
             <ChapterNav {...nav} />
         </details>
         <article class="walk-main">
-            <p class="small">{PART.title}, chapter {index + 1} of {PART.chapters.length}</p>
+            <p class="small">Building a Platform / {PART.title}, chapter {index + 1} of {PART.chapters.length}</p>
             <h1>{entry.data.title}</h1>
             <Content />
             {(previous || next) && (

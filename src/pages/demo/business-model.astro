@@ -2,6 +2,10 @@
 import Demo from '../../layouts/Demo.astro';
 import BusinessModelDemo from '../../components/BusinessModelDemo.jsx';
 ---
-<Demo current="/demo/business-model" title="Demo: business model" description="A fictitious company’s business model canvas, joined to its strategy in one knowledge graph.">
+<Demo current="/demo/business-model" title="A business model ontology in use" description="A fictitious company’s business model canvas, joined to its strategy in one knowledge graph.">
+    <Fragment slot="lead">
+        Here the same company’s business model is written with the business model ontology, and joined
+        to its strategy, so we can see where the two disagree.
+    </Fragment>
     <BusinessModelDemo client:load />
 </Demo>

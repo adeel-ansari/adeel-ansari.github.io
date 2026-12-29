@@ -14,6 +14,8 @@ export const REGISTRY = [
             "Based on Playing to Win by A.G. Lafley and Roger L. Martin. Models Roger Martin's " +
             'five linked strategic choices — winning aspiration, where to play, how to win, ' +
             'must-have capabilities and enabling management systems.',
+        demo: '/demo',
+        chapter: '/walkthrough/structure',
         module: strategyModule,
     },
     {
@@ -24,6 +26,7 @@ export const REGISTRY = [
             'Based on the canvas by Alexander Osterwalder and Yves Pigneur. Models its nine ' +
             'building blocks, from customer segments to cost structure, how they depend on one ' +
             'another, and how a business model puts a strategy into practice.',
+        demo: '/demo/business-model',
         module: businessModelModule,
     },
     {

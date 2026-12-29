@@ -7,6 +7,7 @@ export default defineConfig({
     integrations: [react(), mdx()],
     redirects: {
         '/walkthrough': '/walkthrough/structure',
+        '/ontologies': '/tools',
         '/ontologies/project-management': '/ontologies/pm', // the name used in the ontology's own address
     },
     markdown: { shikiConfig: { theme: 'everforest-dark' } },

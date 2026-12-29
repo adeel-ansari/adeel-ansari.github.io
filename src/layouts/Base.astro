@@ -7,9 +7,13 @@ const { title, description, type = 'article' } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const REPO = 'https://github.com/adeel-ansari/adeel-ansari.github.io/blob/master';
 
-const PAGES = [['Home', '/'], ['Walkthrough', '/walkthrough/structure'], ['Ontologies', '/ontologies'], ['Demo', '/demo']];
+// Each menu item, and the first part of the addresses that belong to it.
+const PAGES = [
+    ['Home', '/', ['']],
+    ['Building a Platform', '/walkthrough/structure', ['walkthrough']],
+    ['Tools', '/tools', ['tools', 'ontologies', 'demo']],
+];
 const section = Astro.url.pathname.split('/')[1];
-const active = (href) => href.split('/')[1] === section;
 ---
 <!doctype html>
 <html lang="en">
@@ -36,7 +40,7 @@ const active = (href) => href.split('/')[1] === section;
         <header class="top">
             <a class="top-name" href="/">Adeel Ansari</a>
             <nav aria-label="Main">
-                {PAGES.map(([label, href]) => <a href={href} aria-current={active(href) ? 'true' : undefined}>{label}</a>)}
+                {PAGES.map(([label, href, sections]) => <a href={href} aria-current={sections.includes(section) ? 'true' : undefined}>{label}</a>)}
             </nav>
         </header>
         <main id="main"><slot /></main>

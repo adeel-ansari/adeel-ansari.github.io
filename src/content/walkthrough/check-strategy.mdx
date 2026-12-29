@@ -6,7 +6,8 @@ import Skill from '../../components/Skill.astro';
 import FlowChart from '../../components/FlowChart.astro';
 import FindingsGraph from '../../components/FindingsGraph.jsx';
 import guide from '../../data/checkStrategyGuide';
-import { EXCERPT, FINDINGS } from '../../data/tidewellFindings';
+import { ORG } from '../../data/platform';
+import { EXCERPT, FINDINGS } from '../../data/strategyFindings';
 
 <div class="lead">
 
@@ -35,12 +36,27 @@ Rereading my own strategy isn’t much of a check, because I see what I meant to
 
 ## What it found
 
-I tried it on [Tidewell Health](/demo), a fictitious company I’d already checked with fixed rules, so I could tell what it missed. These are the main findings, shortened. Pick one to see where it sits in the strategy, or pick any circle to see what it connects to.
+I tried it on {ORG}, the nonprofit from [the last chapter](/walkthrough/platform-strategy). I wrote up its strategy and a year of made-up work as an [ordinary document](/examples/openward-strategy.md), and left some problems in on purpose to see whether the skill would find them.
 
-<FindingsGraph client:visible findings={FINDINGS} nodes={EXCERPT.nodes} links={EXCERPT.links} />
+I ran it twice, and both reports raised these four. Pick one to see where it sits in the strategy, or pick any circle to see what it connects to.
+
+<FindingsGraph
+  client:visible
+  findings={FINDINGS}
+  nodes={EXCERPT.nodes}
+  links={EXCERPT.links}
+  label="Part of the strategy graph, with the work behind it"
+  caption="An excerpt of the graph. Points are the work done in the first and last quarter of the year."
+/>
+
+Neither team did anything careless. Member support was asked to connect clinics without technical staff, and Funding was asked to cover the costs. Each followed its own goal, and the strategy hadn’t said what to do when those goals clash with its limits.
 
 ## What it got wrong
 
-It said a “reliability review” covered privacy, which nothing in the document supports. Some reports also opened with rough notes, although the skill asks for none. It’s a good reason to check the evidence behind each finding, not only the headline.
+The reports found the same problems but didn’t judge them the same way. One called the hosted copies a conflict, and the other called them a question.
+
+Both then counted the hosted copies as work that supports the strategy. That put the work pulling away from it at about a fifth of the last quarter. Counting the hosted copies too, I get 44%.
+
+There were smaller slips. Both opened with long rough notes, although the skill asks for none, and one referred to seven capabilities when there are six. It’s a good reason to check the evidence behind each finding, not only the headline.
 
 <p class="small">Tested in December 2026 with Claude Sonnet 4.6. Other models may answer differently.</p>

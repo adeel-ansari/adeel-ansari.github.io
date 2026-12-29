@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import SmallGraph from '../components/SmallGraph.astro';
+import Tool from '../components/Tool.astro';
+import { SKILLS } from '../data/skills';
+import { driftGraph } from '../data/smallGraphs';
+import { REGISTRY } from '../ontology/registry';
+import '../styles/pages.css';
+---
+<Base title="Tools" description="Ontologies and AI skills to download and reuse, made while exploring how to build a data sharing platform.">
+    <div class="page">
+        <h1>Tools</h1>
+        <p class="lead">Things I made along the way that you can download and reuse. They’re early and exploratory, so expect them to change.</p>
+        <nav class="page-nav" aria-label="On this page">
+            <a href="#ontologies">Ontologies</a>
+            <a href="#skills">Skills</a>
+        </nav>
+
+        <section id="ontologies">
+            <h2>Ontologies</h2>
+            <div class="hero">
+                <div class="prose">
+                    <p>
+                        An ontology writes down concepts and how they relate, so that people, programs and AI
+                        can read them the same way.
+                    </p>
+                    <p>
+                        These three cover strategy, business models and project work. With a strategy and its
+                        work in one connected graph, we can ask which work supports a choice, which ambitions
+                        have nothing behind them, and where the work has drifted.
+                    </p>
+                    <p>
+                        The next step is to connect all three, so that a line can be followed from a winning
+                        aspiration down to a user story.
+                    </p>
+                    <a class="button" href="/demo">See an ontology in use</a>
+                </div>
+                <a class="hero-graph" href="/demo">
+                    <SmallGraph {...driftGraph} />
+                    <span class="hero-note">
+                        A fictitious health company. The dashed link is drift: work that no longer fits the strategy.
+                    </span>
+                </a>
+            </div>
+            <div class="cards">
+                {REGISTRY.map(({ slug, tag, title, description, demo, chapter, module: { default: data } }) => (
+                    <Tool
+                        tag={tag}
+                        title={title}
+                        meta={`${data.classes.length} classes, ${data.properties.length} properties`}
+                        links={[
+                            { label: 'Explore the ontology', href: `/ontologies/${slug}` },
+                            demo && { label: 'See it in use', href: demo },
+                            chapter && { label: 'Read the chapter', href: chapter },
+                            { label: 'Download (Turtle)', href: `/ontologies/${slug}.ttl`, download: true },
+                        ].filter(Boolean)}
+                    >{description}</Tool>
+                ))}
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <p class="prose">A skill is a plain text file that tells an AI how to do a task. You can read it, change it, and use it with your own documents.</p>
+            <div class="cards cards--few">
+                {SKILLS.map(({ name, title, description, chapter }) => (
+                    <Tool
+                        tag="Strategy"
+                        title={title}
+                        links={[
+                            { label: 'Read and copy the skill', href: `${chapter}#the-skill` },
+                            { label: 'See what it found', href: `${chapter}#what-it-found` },
+                            { label: 'Get an example strategy to try it on', href: '/examples/openward-strategy.md', download: true },
+                            { label: 'Download (SKILL.md)', href: `/skills/${name}/SKILL.md`, download: true },
+                        ]}
+                    >{description}</Tool>
+                ))}
+            </div>
+        </section>
+    </div>
+</Base>

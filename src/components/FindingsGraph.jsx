@@ -4,7 +4,7 @@ import PlacedGraph from './PlacedGraph';
 import './FindingsGraph.css';
 
 /** Findings on one side, the strategy graph on the other: picking a finding lights up its part of the graph. */
-export default function FindingsGraph({ findings, nodes, links }) {
+export default function FindingsGraph({ findings, nodes, links, label, caption }) {
     const [picked, setPicked] = useState({ finding: 0 });
     const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
 
@@ -22,7 +22,7 @@ export default function FindingsGraph({ findings, nodes, links }) {
                     const on = !node && picked.finding === i;
                     return (
                         <button key={title} type="button" aria-pressed={on} onClick={() => setPicked({ finding: i })}>
-                            <span className={`fg-type fg-type--${type.toLowerCase()}`}>{type}</span>
+                            <span className={`fg-type fg-type--${type.toLowerCase().replaceAll(' ', '-')}`}>{type}</span>
                             <b>{title}</b>
                             <span className="fg-detail">{detail}</span>
                         </button>
@@ -33,7 +33,7 @@ export default function FindingsGraph({ findings, nodes, links }) {
                 nodes={nodes} links={links} lit={lit} isLit={isLit} height={480}
                 picked={picked.node}
                 onPick={(id) => setPicked({ ...picked, node: id === picked.node ? undefined : id })}
-                label="Part of Tidewell’s strategy graph"
+                label={label}
             />
             <p className="fg-caption" aria-live="polite">
                 {node ? (
@@ -41,7 +41,7 @@ export default function FindingsGraph({ findings, nodes, links }) {
                         <b>{node.label}</b> ({TYPES[node.type][0].toLowerCase()}).{' '}
                         {connected.map((l) => `${byId[l.source].label} ${l.label} ${byId[l.target].label}`).join('. ')}.
                     </>
-                ) : 'An excerpt of the graph. Points are the work done in the first and last quarter of the year.'}
+                ) : caption}
             </p>
         </div>
     );

@@ -21,6 +21,16 @@
 .card-tag { font-size: 0.86rem; font-weight: 500; color: var(--accent); }
 .card-link { font-size: 0.94rem; font-weight: 500; color: var(--primary); }
 
+.cards--few { grid-template-columns: repeat(auto-fit, minmax(280px, 540px)); }
+.tool:hover { border-color: var(--border); }
+.tool ul { list-style: none; margin: 0.5rem 0 0; padding: 0.75rem 0 0; border-top: 1px solid var(--border); font-size: 0.94rem; }
+.tool li { padding: 0.15rem 0; }
+#ontologies .hero { align-items: start; padding-top: 0; }
+/* Lines up the parts of cards that sit side by side. */
+#ontologies .tool { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0.5rem; }
+.page-nav { display: flex; gap: 1.5rem; }
+.hero + .cards { margin-top: 1.5rem; }
+
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.5; }
 .table-wrap th, .table-wrap td { padding: 0.6rem 0.9rem; text-align: left; vertical-align: top; }

@@ -1,7 +1,8 @@
 # adeel-ansari.github.io
 
-A site collecting architecture patterns, learnings and explorations in data sharing. It has a walkthrough of architecting
-a data sharing platform, ontologies for modelling organizational strategy, and a demo.
+A site collecting architecture patterns, learnings and explorations in data sharing. It has two
+parts: Building a Platform, a walkthrough of architecting a data sharing platform, and Tools, the ontologies and skills made
+along the way.
 
 It is built with [Astro](https://astro.build), with React for the interactive parts. Each file in `src/pages` is a page. To
 add a section, add a page there, a link in `src/layouts/Base.astro` and a card in `src/pages/index.astro`.
@@ -20,14 +21,17 @@ The strategy ontology models Roger Martin's strategic choice cascade from *Playi
 Models the nine building blocks of Osterwalder and Pigneur's Business Model Canvas, linked to the strategy ontology.
 The source is `src/ontology/businessmodel.json`, published as `public/ontologies/business-model.ttl`.
 
-## Walkthrough and skills
+## Building a Platform, and skills
 
 To write a chapter, add a Markdown file to `src/content/walkthrough/` whose name matches a chapter in
 `src/data/walkthrough.js`. The site links to it once the file exists.
 
 - **Flow charts:** use `<FlowChart>` with [Mermaid](https://mermaid.js.org) text. Add `:::conflict`, `:::question` or
   `:::fine` after a box to light it up. Always give the chart a `label` for people who can't see it.
-- **Skills:** these live in `public/skills/`, and `<Skill>` shows and offers those same files. The notes beside a skill are
+- **The example:** the chapters follow Openward, a fictitious nonprofit. Its strategy is in `src/data/platform.js`, and written out in
+  `public/examples/`. Keep the two in step.
+- **My own experience:** put it in a `<Note>`, so the main text stays about the idea.
+- **Skills:** list each one in `src/data/skills.js` for the Tools page. The files live in `public/skills/`, and `<Skill>` shows and offers those same files. The notes beside a skill are
   kept in `src/data/`, not in the skill.
 
 `public/.nojekyll` makes GitHub Pages serve the files as they are. Without it the styles and skills don't load.
@@ -45,7 +49,7 @@ You need Node 22.23.4 or newer.
 ## License
 
 - **Code:** [MIT](LICENSE).
-- **Ontologies and written content** (`src/ontology/*.json`, the `.ttl` files, `src/demo/tidewell.js`, `public/skills/` and the
+- **Ontologies and written content** (`src/ontology/*.json`, the `.ttl` files, `src/demo/tidewell.js`, `public/skills/`, `public/examples/` and the
   text on the site): [CC BY 4.0](LICENSE-CONTENT). Please credit Adeel Ansari and link to this site.
   The business model ontology is the exception.
 - **Business model ontology** (`src/ontology/businessmodel.json`, the `.ttl` files made from it, its canvas view, and

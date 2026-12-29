@@ -32,7 +32,7 @@ const companyNodes = [
     node('cap-nurse', 'CoreCapability', 'Nurse care-team operations'),
     node('cap-emr', 'CoreCapability', 'Primary care & EMR integration'),
     node('cap-privacy', 'CoreCapability', 'Privacy & data stewardship'),
-    node('cap-community', 'CoreCapability', 'Community & Indigenous partnership'),
+    node('cap-community', 'CoreCapability', 'Community partnership'),
 
     node('ms-review', 'ManagementSystem', 'Quarterly strategy review'),
     node('ms-quality', 'ManagementSystem', 'Clinical quality & safety committee'),
@@ -78,7 +78,7 @@ export const departments = [
         label: 'Partnerships',
         choices: {
             WinningAspiration: 'First call for rural clinics & communities',
-            WhereToPlay: 'Clinics, provinces & Indigenous health groups',
+            WhereToPlay: 'Clinics, provinces & community health groups',
             HowToWin: 'Design programs with communities',
             CoreCapability: 'Long-term relationship building',
             ManagementSystem: 'Partner feedback council',

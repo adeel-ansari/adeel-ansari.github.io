@@ -2,6 +2,11 @@
 import Demo from '../../layouts/Demo.astro';
 import StrategyDemo from '../../components/StrategyDemo.jsx';
 ---
-<Demo current="/demo" title="Demo: strategy and departments" description="A fictitious company’s strategy, departments and work in one knowledge graph, to see whether it can show alignment, gaps and drift.">
+<Demo current="/demo" title="A strategy ontology in use" description="A fictitious company’s strategy, departments and work in one knowledge graph, to see whether it can show alignment, gaps and drift.">
+    <Fragment slot="lead">
+        Here a company’s strategy and departments are written with the strategy ontology, then linked to
+        its day-to-day work. With those links recorded, we can see what lines up, what’s missing and
+        what has drifted.
+    </Fragment>
     <StrategyDemo client:load />
 </Demo>

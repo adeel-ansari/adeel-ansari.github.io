@@ -11,7 +11,7 @@ import '../../styles/ontology.css';
 
 export const getStaticPaths = () => REGISTRY.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
 
-const { slug, tag, title, description, module } = Astro.props.entry;
+const { slug, tag, title, description, demo, module } = Astro.props.entry;
 const { default: data, GROUP_ORDER, GROUP_COLORS, classesInGroup, propertiesFor, labelFor } = module;
 const graph = arrange(graphData(module), module.LAYOUT);
 const sections = [
@@ -24,9 +24,10 @@ const sections = [
 ---
 <Base title={title} description={description}>
     <div class="page">
-        <p class="small"><a href="/ontologies">Ontologies</a> / {tag}</p>
+        <p class="small"><a href="/tools">Tools</a> / <a href="/tools#ontologies">Ontologies</a> / {tag}</p>
         <h1>{data.title}</h1>
         <p class="lead">{data.description}</p>
+        {demo && <a class="button" href={demo}>See it in use</a>}
         <nav class="onto-nav" aria-label="On this page">
             {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
             <a href={`/ontologies/${slug}.ttl`} download>Download Turtle / OWL</a>

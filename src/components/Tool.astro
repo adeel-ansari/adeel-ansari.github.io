@@ -1,0 +1,11 @@
+---
+// Something to take away: a title, a description and a few links.
+const { tag, title, meta, links } = Astro.props;
+---
+<div class="card tool">
+    <span class="card-tag">{tag}</span>
+    <h3>{title}</h3>
+    <p><slot /></p>
+    {meta && <span class="small">{meta}</span>}
+    <ul>{links.map(({ label, href, download }) => <li><a href={href} download={download}>{label}</a></li>)}</ul>
+</div>

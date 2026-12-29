@@ -7,8 +7,9 @@ import { parseSkill } from './src/lib/skill.js';
 import { findings } from './src/demo/analytics.js';
 import { graph } from './src/demo/tidewell.js';
 import { drawFlowChart } from './src/lib/flowChart.js';
-import { CASCADE, STEPS } from './src/data/tidewellCascade.js';
-import { EXCERPT, FINDINGS } from './src/data/tidewellFindings.js';
+import { CASCADE, STEPS } from './src/data/structureSteps.js';
+import { DECISIONS, STRATEGY } from './src/data/strategyDecisions.js';
+import { EXCERPT, FINDINGS } from './src/data/strategyFindings.js';
 
 const page = fs.readFileSync('dist/walkthrough/check-strategy/index.html', 'utf8');
 const skill = fs.readFileSync('public/skills/check-strategy/SKILL.md', 'utf8');
@@ -34,9 +35,14 @@ test('the download is the same file as the source', () => {
     assert.equal(fs.readFileSync('dist/skills/check-strategy/SKILL.md', 'utf8'), skill);
 });
 
-test('every finding points at circles that are in the graph', () => {
-    const ids = new Set(EXCERPT.nodes.map((n) => n.id));
-    for (const { nodes } of FINDINGS) for (const id of nodes) assert.ok(ids.has(id), id);
+test.each([['findings', EXCERPT, FINDINGS], ['decisions', STRATEGY, DECISIONS]])('%s: everything shown is in the graph', (_, { nodes, links }, items) => {
+    const ids = new Set(nodes.map((n) => n.id));
+    for (const item of items) for (const id of item.nodes) assert.ok(ids.has(id), id);
+    for (const { source, target } of links) assert.ok(ids.has(source) && ids.has(target), `${source} -> ${target}`);
+});
+
+test('every choice in the platform’s strategy connects to another', () => {
+    for (const { id } of STRATEGY.nodes) assert.ok(STRATEGY.links.some((l) => l.source === id || l.target === id), id);
 });
 
 test('the flow chart is drawn, without loading anything from elsewhere', () => {
@@ -97,7 +103,7 @@ test('the growing graph adds every circle once, and its path follows real links'
     assert.deepEqual([...added].sort(), CASCADE.nodes.map((n) => n.id).sort());
     const { trace } = STEPS.at(-1);
     trace.slice(1).forEach((id, i) => assert.ok(CASCADE.links.some((l) => l.source === trace[i] && l.target === id), id));
-    assert.ok(!CASCADE.links.some((l) => l.source === 'e-office'));
+    assert.ok(!CASCADE.links.some((l) => l.source === 'w-hosted'));
 });
 
 test('the ontology terms in the example are real', () => {
@@ -105,4 +111,39 @@ test('the ontology terms in the example are real', () => {
     const known = new Set([...classes.map((c) => c.id), ...properties.map((p) => p.id)]);
     const text = fs.readFileSync('src/content/walkthrough/structure.mdx', 'utf8');
     for (const [, term] of text.matchAll(/strat:([\w.]+\w)/g)) assert.ok(known.has(term), term);
+});
+
+test('the Tools page offers every ontology and skill', () => {
+    const skills = fs.readdirSync('public/skills');
+    for (const file of fs.readdirSync('public/ontologies')) assert.ok(html['/tools'].includes(`/ontologies/${file}"`), file);
+    for (const name of skills) assert.ok(html['/tools'].includes(`/skills/${name}/SKILL.md"`), name);
+});
+
+test('every page shows where it sits in the menu', () => {
+    const menu = { '/': 'Home', '/walkthrough/structure': 'Building a Platform', '/tools': 'Tools', '/ontologies/pm': 'Tools', '/demo/business-model': 'Tools' };
+    for (const [path, label] of Object.entries(menu)) {
+        const current = [...html[path].match(/<nav aria-label="Main"[^]*?<\/nav>/)[0].matchAll(/<a [^>]*aria-current="true"[^>]*>([^<]+)</g)].map((m) => m[1]);
+        assert.deepEqual(current, [label], path);
+    }
+});
+
+test('the work in the graph matches the example document', () => {
+    const doc = fs.readFileSync('public/examples/openward-strategy.md', 'utf8');
+    const rows = { 'w-setup': 'Setup guides and training', 'w-hosted': 'Copies we host', 'w-dashboard': 'Paid dashboard' };
+    for (const [id, name] of Object.entries(rows)) {
+        const numbers = doc.split('\n').find((l) => l.startsWith(`| ${name}`)).match(/\| (\d+)/g).map((m) => Number(m.slice(2)));
+        assert.deepEqual(numbers, EXCERPT.nodes.find((n) => n.id === id).points, id);
+    }
+});
+
+test('the chapters no longer mix in the demo company', () => {
+    for (const slug of ['structure', 'platform-strategy', 'check-strategy']) assert.ok(!/Tidewell/i.test(html[`/walkthrough/${slug}`]), slug);
+});
+
+test('the 44% in chapter 3 matches the example document', () => {
+    const rows = fs.readFileSync('public/examples/openward-strategy.md', 'utf8').split('\n').filter((l) => /\| \d+ \|$/.test(l));
+    const last = (l) => Number(l.match(/(\d+) \|$/)[1]);
+    const sum = (list) => list.reduce((total, l) => total + last(l), 0);
+    assert.equal(Math.round(100 * sum(rows.filter((l) => /Copies we host|Paid dashboard/.test(l))) / sum(rows)), 44);
+    assert.match(page, /I get 44%/);
 });

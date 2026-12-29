@@ -1,0 +1,78 @@
+---
+title: The platform’s strategy
+description: Deciding what a data sharing platform is for, and what it won’t do, before choosing any technology.
+---
+import FindingsGraph from '../../components/FindingsGraph.jsx';
+import FlowChart from '../../components/FlowChart.astro';
+import Note from '../../components/Note.astro';
+import { ORG } from '../../data/platform';
+import { DECISIONS, STRATEGY } from '../../data/strategyDecisions';
+
+<div class="lead">
+
+Before we choose any technology, we need to decide what the platform is for, and what it won’t do.
+
+</div>
+
+{ORG}, our fictitious nonprofit, designs an open-source platform for sharing health data, looks after the software and the rules, and helps organizations set it up.
+
+{ORG} doesn’t run the platform for everyone. Each organization runs its own copy and keeps its own data. Health care is only the example here: the same questions come up wherever organizations want to learn from each other’s data without handing it over.
+
+## How a question travels
+
+<Note>
+
+I’ve seen organizations hesitate to share their data, and I’ve seen unnecessary copies made of it. That’s why I’m thinking about federated access: the data stays where it is, and the questions come to it.
+
+</Note>
+
+If the data stays put, the questions have to move. Suppose a researcher asks how many patients have diabetes:
+
+<FlowChart
+  label="A researcher's question goes to a hospital and a clinic. Each checks its own rules and counts its own patients. Only the totals come back, and they are added into one answer."
+  chart={`
+    flowchart LR
+      A[Question] --> B[Hospital’s own copy]
+      A --> C[Clinic’s own copy]
+      B -->|Total only| D[One answer]:::fine
+      C -->|Total only| D
+  `}
+/>
+
+Each organization checks the question against its own rules, and can refuse it. If it agrees, it counts its own patients and sends back only the total. Very small totals are held back, because a count of one or two could point to a real person.
+
+This isn’t a new idea. Researchers in the [OHDSI](https://book.ohdsi.org/NetworkResearch.html) community already run the same study at many organizations and share the results, not the patient records.
+
+Leaving data where it is doesn’t settle who should decide about it. Some data says something about a whole community, such as a small town, a cultural group or people with a rare condition. Even a total can affect how they’re seen or treated, so the hospital’s permission may not be enough. That’s why {ORG} lists respecting community rights as something it has to be good at, alongside the technology.
+
+## The five choices
+
+Here is {ORG}’s strategy, using [the structure from the last chapter](/walkthrough/structure):
+
+- **Winning aspiration:** health organizations can answer questions together, while each keeps its own data.
+- **Where to play:** hospitals, clinics and research groups, with questions about groups of patients. Not holding data, selling data or replacing health record systems.
+- **How to win:** share answers instead of records, using open-source software that anyone can inspect and run.
+- **Capabilities:** shared definitions, protecting privacy, access rules that each member controls, respecting community rights over data, helping members set up, and looking after contributors.
+- **Management systems:** a council of members and patients, privacy and security reviews, a yearly check-in with each member, and a public roadmap.
+
+## What each choice costs
+
+A choice usually means giving something up. These four shaped the others the most. Pick one to see what it’s connected to, or pick any circle.
+
+<FindingsGraph
+  client:visible
+  findings={DECISIONS}
+  nodes={STRATEGY.nodes}
+  links={STRATEGY.links}
+  label="The platform’s strategy as a graph"
+  caption="The whole strategy: the aspiration at the top, and the management systems at the bottom."
+/>
+
+## Still open
+
+- **How does a community say yes or no?** The strategy says its rights matter, but not how it takes part in a decision.
+- **Who goes first?** The first member does the most work and gets the least back.
+- **What about a small clinic** with nobody to run its own copy? Hosting one for them would mean holding their data, which we said we wouldn’t do.
+- **Who pays for it,** if the software is free?
+
+We don’t need every answer yet. But it helps to write the questions down, because they’re where a strategy can start to pull apart. Next, we can check whether the choices hold together.

@@ -3,7 +3,9 @@ title: Give it a structure
 description: Writing a strategy as connected choices, so that people and AI can see how the pieces fit together.
 ---
 import GrowingGraph from '../../components/GrowingGraph.jsx';
-import { CASCADE, STEPS } from '../../data/tidewellCascade';
+import Note from '../../components/Note.astro';
+import { ORG } from '../../data/platform';
+import { CASCADE, STEPS } from '../../data/structureSteps';
 
 <div class="lead">
 
@@ -11,40 +13,48 @@ A strategy document can tell us what was chosen. It’s much harder to see from 
 
 </div>
 
-I first saw a structured way to record strategy during my MBA at Rotman, where Roger Martin was the outgoing dean. His book with A.G. Lafley, *Playing to Win*, treats a strategy as five choices that depend on each other.
+This isn’t only true of a platform’s strategy. An organization can have a strategy, user stories and tasks, but little that joins them into one approach to winning.
 
-Later I worked with ontologies, which write down concepts and how they relate, so that software can work out things nobody typed in. I thought the idea was great, but the investment in semantic technologies wasn’t there.
-
-Now there’s renewed interest, because that kind of structure can help AI give better answers. So I went back to it and recorded the strategy framework as [an ontology](/ontologies/strategy). I’m curious how well AI can interpret an organization’s strategy when it’s written this way, and what else becomes possible.
-
-## The problem I keep seeing
-
-It isn’t only platform strategy. In a lot of work, it’s difficult to see how all the pieces connect to one strategy and one approach to winning. There’s a strategy, and there are user stories and tasks, but little that joins them.
-
-Having them connected helps at every level. Someone leading the organization can see whether the work adds up to the strategy. Someone picking up a task can see what it’s for.
+Connecting them helps at every level. Someone leading the organization can see whether the work adds up to the strategy. Someone picking up a task can see what it’s for.
 
 ## Five choices, one at a time
 
-Here is part of the strategy of Tidewell Health, a fictitious company I use for [the demo](/demo). The outlines show the kinds of choices to make. Each step fills some of them in, and then adds the work.
+<Note>
 
-<GrowingGraph client:visible steps={STEPS} nodes={CASCADE.nodes} links={CASCADE.links} label="Tidewell’s strategy as a graph, from its aspiration at the top to its work at the bottom" />
+I first saw a structured way to record strategy during my MBA at Rotman, where Roger Martin was the outgoing dean. *Playing to Win* was my introduction to it.
+
+</Note>
+
+In *Playing to Win*, A.G. Lafley and Roger Martin describe a strategy as five choices that depend on each other. That gives us something to connect the work to.
+
+Here is part of the strategy of {ORG}, a fictitious nonprofit that designs an open-source platform for sharing health data. We’ll follow it through these chapters. The outlines show the kinds of choices to make. Each step fills some of them in, and then adds the work.
+
+<GrowingGraph client:visible steps={STEPS} nodes={CASCADE.nodes} links={CASCADE.links} label="A strategy as a graph, from its aspiration at the top to its work at the bottom" />
 
 ## Written so that software can read it
 
-In a document, this might be one sentence: “We’ll win with nurse-led care for rural adults.” A person can fill in the connections. In an ontology, we write them down:
+In a document, this might be one sentence: “We’ll win by helping hospitals share answers, not records.” A person can fill in the connections. An [ontology](/ontologies/strategy) writes down the concepts and how they relate, so that software can follow them too:
 
 ```turtle
-tidewell:NurseTeams  a strat:CoreCapability ;
-    strat:CoreCapability.enables  tidewell:NurseLedCare .
+openward:PrivateAnswers  a strat:CoreCapability ;
+    strat:CoreCapability.enables  openward:ShareAnswers .
 
-tidewell:NurseLedCare  a strat:HowToWin ;
-    strat:HowToWin.appliesTo  tidewell:RuralAdults .
+openward:ShareAnswers  a strat:HowToWin ;
+    strat:HowToWin.appliesTo  openward:Hospitals .
 
-tidewell:RuralAdults  a strat:WhereToPlay ;
-    strat:WhereToPlay.servesAspiration  tidewell:ContinuousCare .
+openward:Hospitals  a strat:WhereToPlay ;
+    strat:WhereToPlay.servesAspiration  openward:AnswerTogether .
 ```
 
-The first line says that running nurse teams is a capability, and the second says what it enables. Each kind of choice has a shared definition, such as [CoreCapability](/ontologies/strategy#CoreCapability) or [HowToWin](/ontologies/strategy#HowToWin), so a person, a program and an AI can all read it the same way.
+<Note>
+
+I worked with ontologies some years ago. I thought the idea was great, but the investment in semantic technologies wasn’t there.
+
+Now there’s renewed interest, because this kind of structure can help AI give better answers. So I went back to it, and recorded the five choices as an ontology.
+
+</Note>
+
+The first line says that protecting privacy in answers is a capability, and the second says what it enables. Each kind of choice has a shared definition, such as [CoreCapability](/ontologies/strategy#CoreCapability) or [HowToWin](/ontologies/strategy#HowToWin), so a person, a program and an AI can all read it the same way.
 
 With the links written down, we can ask questions by following them:
 
@@ -54,6 +64,14 @@ With the links written down, we can ask questions by following them:
 
 ## What it doesn’t do
 
-A structure doesn’t make a strategy a good one. Someone also has to write the links and keep them up to date, and a wrong link leads to a wrong answer. Whether AI can make that effort small enough to be worth it is one of the things I’d like to find out.
+<Note>
 
-There’s a gap in my own version too. The five choices come from the strategy ontology, but the links from work to capabilities exist only in the demo. Joining the strategy and project management ontologies is still to do.
+My own version has a gap. The links from work to capabilities exist only in my examples, because I haven’t joined my strategy and project management ontologies yet.
+
+I’d also like to find out whether AI can make the upkeep small enough to be worth it.
+
+</Note>
+
+A structure doesn’t make a strategy a good one. It shows how the choices connect, not whether they’re the right ones.
+
+Someone also has to write the links and keep them up to date, and a wrong link leads to a wrong answer.
